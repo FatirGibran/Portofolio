@@ -5,7 +5,7 @@ import HoloDevPass from './HoloDevPass';
 import { STATS_CONFIG } from '../data/statsData';
 
 function Hero() {
-  const { t, lang, playSound } = usePortfolio();
+  const { t, playSound } = usePortfolio();
   const roles = t.hero.roles;
   const [heroView, setHeroView] = useState('photo'); // 'photo' | 'badge'
   const [projectCount, setProjectCount] = useState(0);
