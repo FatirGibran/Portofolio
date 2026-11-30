@@ -92,7 +92,7 @@ function Hero() {
             <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statProjects}</span>
           </div>
           <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <span className="block font-space font-extrabold text-xl sm:text-2xl text-amber-600 dark:text-amber-400">{lang === 'en' ? '12 Captures' : '12 UI/UX'}</span>
+            <span className="block font-space font-extrabold text-xl sm:text-2xl text-amber-600 dark:text-amber-400">12</span>
             <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statDemos}</span>
           </div>
           <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
