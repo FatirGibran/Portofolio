@@ -32,7 +32,7 @@ const FeaturedProjectCard = memo(({ project, onOpenCaseStudy, btnTryDemo, btnVis
   const highlights = (lang === 'en' && project.highlightsEn) ? project.highlightsEn : project.highlights;
 
   return (
-    <article className="bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 shadow-sm hover:shadow-md group">
+    <article className="bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl overflow-hidden flex flex-col justify-between spring-transition-fast hover:-translate-y-1 active:scale-[0.99] shadow-sm hover:shadow-md group">
       <div>
         {/* Browser-Framed UI/UX Capture */}
         {project.image && (
@@ -150,7 +150,7 @@ const ProjectCard = memo(({ project, onOpenCaseStudy, btnTryDemo, btnVisit, lang
   const description = (lang === 'en' && project.descEn) ? project.descEn : project.desc;
 
   return (
-    <article className="bg-white dark:bg-[#111624] border border-slate-200/90 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl overflow-hidden flex flex-col justify-between h-full transition-all duration-200 shadow-sm hover:shadow-md group">
+    <article className="bg-white dark:bg-[#111624] border border-slate-200/90 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl overflow-hidden flex flex-col justify-between h-full spring-transition-fast hover:-translate-y-1 active:scale-[0.99] shadow-sm hover:shadow-md group">
       <div>
         {project.image && (
           <div
@@ -341,9 +341,9 @@ function Projects() {
         </div>
       )}
 
-      {/* Directory Category Filter Pills */}
-      <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
-        <div className="flex flex-wrap gap-2">
+      {/* Directory Category Filter Pills (Horizontal Swipe on Mobile) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-1 px-1">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -351,7 +351,7 @@ function Projects() {
                 setActiveCategory(cat.id);
                 playSound('tab');
               }}
-              className={`flex items-center gap-2 py-2 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-space font-semibold transition-all duration-150 min-h-[40px] ${
+              className={`snap-start flex-shrink-0 flex items-center gap-2 py-2 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-space font-semibold spring-transition-fast active:scale-95 min-h-[40px] ${
                 activeCategory === cat.id
                   ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold shadow-sm'
                   : 'bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
