@@ -1,17 +1,15 @@
 import React, { useEffect, memo } from 'react';
 import {
-  X, ExternalLink, Play, Sparkles, ShieldCheck, GitBranch,
-  Layers, CheckCircle2, ArrowRight
+  X, ExternalLink, ShieldCheck, GitBranch,
+  Layers, CheckCircle2, ArrowRight, Check
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-
 import { CASE_STUDIES } from '../data/projectCaseStudies';
 
 function ProjectModal() {
   const {
     selectedProjectForModal,
     setSelectedProjectForModal,
-    jumpToChapter,
     playSound,
     lang,
   } = usePortfolio();
@@ -35,10 +33,10 @@ function ProjectModal() {
   const pipeline = (lang === 'en' && rawCaseStudy?.pipelineEn)
     ? rawCaseStudy.pipelineEn
     : (rawCaseStudy?.pipeline || [
-      { step: 'Pipeline Ingestion', desc: 'Input stream and initial parameter parsing' },
-      { step: 'Core Processing', desc: 'Algorithmic business execution' },
+      { step: 'Input Ingestion', desc: 'Input stream and parameter parsing' },
+      { step: 'Core Processing', desc: 'Business logic execution' },
       { step: 'State & Storage', desc: 'Data persistence and state sync' },
-      { step: 'Output Delivery', desc: 'Result presentation and visualization' }
+      { step: 'Output Delivery', desc: 'Result presentation in UI' }
     ]);
 
   const challenges = (lang === 'en' && rawCaseStudy?.challengesEn)
@@ -50,41 +48,37 @@ function ProjectModal() {
     : (rawCaseStudy?.solution || 'Penerapan arsitektur komputasi terstruktur dan isolasi modul.');
 
   const metrics = rawCaseStudy?.metrics || [
-    { label: 'Quality', val: 'A+' },
+    { label: 'Quality', val: 'Verified' },
     { label: 'Latency', val: '<50ms' },
     { label: 'Reliability', val: '100%' },
   ];
 
+  const highlights = (lang === 'en' && project.highlightsEn) ? project.highlightsEn : project.highlights;
+
   const labels = lang === 'en' ? {
-    pipelineTitle: 'Architecture & Data Pipeline Flow',
+    highlightsTitle: 'Highlighted UI/UX & Features',
+    pipelineTitle: 'Architecture & Data Flow',
     step: 'STEP',
-    challengesTitle: 'Engineering Challenges',
-    solutionTitle: 'Solution & Outcomes',
+    challengesTitle: 'Engineering Challenge',
+    solutionTitle: 'Solution & Outcome',
     techTitle: 'Technologies Used',
     viewGithub: 'View Code on GitHub',
-    tryDemo: 'Open in Journey',
     visitLive: 'Visit Live Site',
   } : {
-    pipelineTitle: 'Arsitektur & Alur Data (System Pipeline)',
-    step: 'STEP',
+    highlightsTitle: 'Sorotan Fitur & UI/UX',
+    pipelineTitle: 'Arsitektur & Alur Data',
+    step: 'TAHAP',
     challengesTitle: 'Tantangan Rekayasa',
     solutionTitle: 'Solusi & Hasil',
     techTitle: 'Teknologi yang Digunakan',
     viewGithub: 'Lihat Kode di GitHub',
-    tryDemo: 'Buka di Journey',
-    visitLive: 'Kunjungi Web Live',
+    visitLive: 'Buka Situs Live',
   };
 
   const description = (lang === 'en' && project.descEn) ? project.descEn : project.desc;
 
-  const handleOpenSandbox = () => {
-    setSelectedProjectForModal(null);
-    jumpToChapter('04');
-  };
-
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-fade-in overflow-y-auto">
-      {/* Backdrop */}
       <div
         className="fixed inset-0"
         onClick={() => {
@@ -97,13 +91,12 @@ function ProjectModal() {
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-[#1E293B] bg-slate-50/70 dark:bg-[#111624]/60">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold font-space uppercase tracking-wider text-blue-600 dark:text-sky-400 bg-blue-50 dark:bg-blue-950/60 py-1 px-3 rounded-lg border border-blue-200 dark:border-blue-800">
+            <span className="text-xs font-bold font-mono uppercase tracking-wider text-blue-600 dark:text-sky-400 bg-blue-50 dark:bg-blue-950/60 py-1 px-3 rounded-lg border border-blue-200 dark:border-blue-800">
               {project.role}
             </span>
-            {project.badge && (
-              <span className="text-xs font-bold font-space uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 py-1 px-2.5 rounded-lg border border-amber-200 dark:border-amber-800 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                {project.badge}
+            {project.status && (
+              <span className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-[#161D2E] py-1 px-2.5 rounded-lg border border-slate-200 dark:border-[#1E293B]">
+                {project.status}
               </span>
             )}
           </div>
@@ -113,6 +106,7 @@ function ProjectModal() {
               setSelectedProjectForModal(null);
               playSound('click');
             }}
+            aria-label="Close modal"
             className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#161D2E] text-slate-500 dark:text-slate-400 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -121,6 +115,28 @@ function ProjectModal() {
 
         {/* Modal Body */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+          {/* UI/UX Capture Frame */}
+          {project.image && (
+            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-[#1E293B] bg-slate-100 dark:bg-[#0B0F19]">
+              <div className="flex items-center justify-between px-3.5 py-2 bg-slate-50 dark:bg-[#161D2E] border-b border-slate-200 dark:border-[#1E293B]">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                  <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                  <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                </div>
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  UI/UX Capture • {project.title}
+                </span>
+                <span className="w-8" />
+              </div>
+              <img
+                src={project.image}
+                alt={`${project.title} UI/UX`}
+                className="w-full h-auto max-h-[340px] object-cover object-top"
+              />
+            </div>
+          )}
+
           {/* Project Title & Overview */}
           <div>
             <h2 className="text-2xl sm:text-3xl font-space font-extrabold text-slate-900 dark:text-white mb-2">
@@ -130,6 +146,23 @@ function ProjectModal() {
               {description}
             </p>
           </div>
+
+          {/* Highlighted UI/UX & Features */}
+          {highlights && highlights.length > 0 && (
+            <div className="bg-blue-50/40 dark:bg-blue-950/20 p-4 sm:p-5 rounded-2xl border border-blue-200/70 dark:border-blue-900/40">
+              <h4 className="text-xs font-bold font-space uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-3">
+                {labels.highlightsTitle}
+              </h4>
+              <ul className="space-y-2">
+                {highlights.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                    <Check className="w-4 h-4 text-blue-600 dark:text-sky-400 mt-0.5 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Architecture Pipeline Flow */}
           <div className="bg-slate-50/70 dark:bg-[#111624] p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-[#1E293B]">
@@ -240,23 +273,13 @@ function ProjectModal() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            {project.demoTab && (
-              <button
-                onClick={() => handleOpenSandbox(project.demoTab)}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2 px-4 rounded-xl shadow-sm transition-transform hover:scale-105"
-              >
-                <Play className="w-3 h-3 fill-white" />
-                <span>{labels.tryDemo}</span>
-              </button>
-            )}
-
             {project.liveLink && (
               <a
                 href={project.liveLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSound('click')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-sky-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 py-2 px-4 rounded-xl shadow-sm transition-transform hover:scale-105"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2 px-4 rounded-xl shadow-sm transition-colors"
               >
                 <span>{labels.visitLive}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
