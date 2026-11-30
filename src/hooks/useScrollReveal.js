@@ -48,10 +48,17 @@ export function useScrollReveal(dependency) {
     // Use requestAnimationFrame + slight delay to ensure React DOM has completed rendering
     const rafId = requestAnimationFrame(observeElements);
     const timer = setTimeout(observeElements, 60);
+    // Safety fallback: ensure all elements become visible if observer misses any dynamic mount
+    const safetyTimer = setTimeout(() => {
+      document.querySelectorAll('.scroll-reveal:not(.is-visible)').forEach((el) => {
+        el.classList.add('is-visible');
+      });
+    }, 1200);
 
     return () => {
       cancelAnimationFrame(rafId);
       clearTimeout(timer);
+      clearTimeout(safetyTimer);
       observer.disconnect();
     };
   }, [dependency]);
