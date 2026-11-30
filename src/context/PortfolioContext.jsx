@@ -39,13 +39,13 @@ export function PortfolioProvider({ children }) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [selectedProjectForModal, setSelectedProjectForModal] = useState(null);
 
-  // 5. Exploration Mode ('odyssey' | 'direct')
+  // 5. Exploration Mode ('direct' | 'odyssey') — default to clean structured portfolio
   const [experienceMode, setExperienceMode] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('fatir_experience_mode');
-      if (saved) return saved;
+      if (saved === 'direct' || saved === 'odyssey') return saved;
     }
-    return 'odyssey';
+    return 'direct';
   });
 
   // 6. The Builder's Odyssey Active Scene ('00' through '07')
