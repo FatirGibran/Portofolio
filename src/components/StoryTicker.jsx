@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Sparkles, Shield, Cpu, Award, Zap, Code2 } from 'lucide-react';
+import { Eye, Shield, Cpu, Award, Zap, Code2 } from 'lucide-react';
 import { STORY_TICKER_ITEMS } from '../data/storyTickerData';
 
 const iconMap = {
@@ -7,7 +7,7 @@ const iconMap = {
   Cpu: <Cpu className="w-3.5 h-3.5 text-sky-400" />,
   Award: <Award className="w-3.5 h-3.5 text-amber-500" />,
   Shield: <Shield className="w-3.5 h-3.5 text-emerald-400" />,
-  Sparkles: <Sparkles className="w-3.5 h-3.5 text-pink-400" />,
+  Eye: <Eye className="w-3.5 h-3.5 text-sky-400" />,
   Code2: <Code2 className="w-3.5 h-3.5 text-indigo-400" />,
 };
 
