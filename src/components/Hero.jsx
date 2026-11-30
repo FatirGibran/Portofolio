@@ -1,11 +1,11 @@
 import React, { useState, useEffect, memo } from 'react';
-import { ArrowRight, Play, ShieldCheck, Code2 } from 'lucide-react';
+import { ArrowRight, Layers } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import HoloDevPass from './HoloDevPass';
 import { STATS_CONFIG } from '../data/statsData';
 
 function Hero() {
-  const { t, lang, playSound, toggleExperienceMode } = usePortfolio();
+  const { t, lang, playSound } = usePortfolio();
   const roles = t.hero.roles;
   const [heroView, setHeroView] = useState('photo'); // 'photo' | 'badge'
   const [projectCount, setProjectCount] = useState(0);
@@ -67,18 +67,16 @@ function Hero() {
         
         {/* Action CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start mb-10 w-full sm:w-auto">
-          <button
-            onClick={() => {
-              playSound('tab');
-              toggleExperienceMode();
-            }}
-            className="inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover text-white font-bold py-3.5 px-6 sm:px-8 rounded-xl shadow-md hover:shadow-cobalt-glow transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base group min-h-[48px]"
-          >
-            <Play className="w-4 h-4 fill-white flex-shrink-0 group-hover:scale-110 transition-transform" />
-            <span>{t.hero.ctaDemos}</span>
-          </button>
           <a
             href="#proyek"
+            onClick={() => playSound('tab')}
+            className="inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover text-white font-bold py-3.5 px-6 sm:px-8 rounded-xl shadow-md hover:shadow-cobalt-glow transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base group min-h-[48px]"
+          >
+            <Layers className="w-4 h-4 flex-shrink-0 group-hover:scale-110 transition-transform" />
+            <span>{t.hero.ctaDemos}</span>
+          </a>
+          <a
+            href="#kontak"
             onClick={() => playSound('click')}
             className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] text-slate-800 dark:text-slate-100 font-bold py-3.5 px-6 sm:px-8 rounded-xl shadow-sm hover:border-blue-500 dark:hover:border-blue-500/60 transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base min-h-[48px]"
           >
@@ -94,7 +92,7 @@ function Hero() {
             <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statProjects}</span>
           </div>
           <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <span className="block font-space font-extrabold text-xl sm:text-2xl text-amber-600 dark:text-amber-400">{lang === 'en' ? '8 Scenes' : '8 Adegan'}</span>
+            <span className="block font-space font-extrabold text-xl sm:text-2xl text-amber-600 dark:text-amber-400">{lang === 'en' ? '12 Captures' : '12 UI/UX'}</span>
             <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statDemos}</span>
           </div>
           <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
@@ -166,15 +164,6 @@ function Hero() {
                   }}
                 />
               </picture>
-
-              <div className="absolute -bottom-2 -left-2 bg-white dark:bg-[#161D2E] border border-slate-200 dark:border-[#1E293B] py-1 px-3 rounded-xl shadow-md flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
-                <span>{t.hero.floatingPrivacy}</span>
-              </div>
-              <div className="absolute -top-2 -right-2 bg-white dark:bg-[#161D2E] border border-slate-200 dark:border-[#1E293B] py-1 px-3 rounded-xl shadow-md flex items-center gap-1.5 text-xs font-mono font-bold text-blue-600 dark:text-sky-400">
-                <Code2 className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{t.hero.floatingStack}</span>
-              </div>
             </div>
 
             <button
