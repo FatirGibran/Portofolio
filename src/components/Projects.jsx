@@ -1,148 +1,243 @@
 import React, { useState, useMemo, useCallback, memo } from 'react';
-import { ExternalLink, Play, Search, Sparkles, Layers } from 'lucide-react';
+import { ExternalLink, Search, Layers, Check, Maximize2 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { ALL_PROJECTS } from '../data/projectsData';
 import { getCategoryCounts } from '../data/categoryConstants';
 
-// Custom inline SVG icon for GitHub
 const GithubIcon = memo((props) => (
   <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
   </svg>
 ));
 
-const ProjectCard = memo(({ project, onOpenSandboxDemo, onOpenCaseStudy, btnTryDemo, btnVisit, lang }) => {
-  const [transform, setTransform] = useState('');
-  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
+const StatusBadge = memo(({ status }) => {
+  if (!status) return null;
+  const styles =
+    status === 'Live'
+      ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500/30'
+      : status === 'Local Build'
+      ? 'text-blue-700 dark:text-sky-300 bg-blue-50 dark:bg-blue-950/50 border-blue-500/30'
+      : 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#161D2E] border-slate-200 dark:border-[#1E293B]';
 
-  const handleMouseMove = useCallback((e) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    const rotateX = ((centerY - y) / centerY) * 7;
-    const rotateY = ((x - centerX) / centerX) * 7;
-    
-    setTransform(`perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`);
-    setGlare({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-      opacity: 1,
-    });
-  }, []);
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold py-0.5 px-2 rounded-md border ${styles}`}>
+      {status === 'Live' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+      {status}
+    </span>
+  );
+});
 
-  const handleMouseLeave = useCallback(() => {
-    setTransform('');
-    setGlare(prev => ({ ...prev, opacity: 0 }));
-  }, []);
+const FeaturedProjectCard = memo(({ project, onOpenCaseStudy, btnTryDemo, btnVisit, lang }) => {
+  const description = (lang === 'en' && project.descEn) ? project.descEn : project.desc;
+  const highlights = (lang === 'en' && project.highlightsEn) ? project.highlightsEn : project.highlights;
 
+  return (
+    <article className="bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 shadow-sm hover:shadow-md group">
+      <div>
+        {/* Browser-Framed UI/UX Capture */}
+        {project.image && (
+          <div
+            onClick={() => onOpenCaseStudy(project)}
+            className="relative bg-slate-100 dark:bg-[#0B0F19] border-b border-slate-200 dark:border-[#1E293B] cursor-pointer overflow-hidden"
+          >
+            {/* Subtle Window Chrome */}
+            <div className="flex items-center justify-between px-3.5 py-2 bg-slate-50 dark:bg-[#161D2E] border-b border-slate-200/80 dark:border-[#1E293B]">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+              </div>
+              <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate max-w-[200px]">
+                {project.liveLink ? project.liveLink.replace('https://', '') : `${project.id}.local`}
+              </span>
+              <Maximize2 className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors" />
+            </div>
+
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <img
+                src={project.image}
+                alt={`${project.title} UI/UX`}
+                loading="lazy"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="p-6">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+              {project.role}
+            </span>
+            <StatusBadge status={project.status} />
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-space font-extrabold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+            {project.title}
+          </h3>
+
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            {description}
+          </p>
+
+          {/* Highlighted UI/UX & Core Features */}
+          {highlights && highlights.length > 0 && (
+            <ul className="space-y-1.5 mb-5 pt-3 border-t border-slate-100 dark:border-[#1E293B]">
+              {highlights.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
+                  <Check className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 mt-0.5 flex-shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Tech Stack */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 5).map((tItem, tIdx) => (
+              <span
+                key={tIdx}
+                className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#161D2E] border border-slate-200/80 dark:border-[#1E293B] py-0.5 px-2 rounded-md"
+              >
+                {tItem}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Actions */}
+      <div className="px-6 py-4 bg-slate-50/70 dark:bg-[#0E131F] border-t border-slate-100 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={() => onOpenCaseStudy(project)}
+          className="inline-flex items-center gap-1.5 text-xs font-space font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2 px-4 rounded-xl shadow-sm transition-colors min-h-[38px]"
+        >
+          <Layers className="w-3.5 h-3.5 flex-shrink-0" />
+          <span>{btnTryDemo}</span>
+        </button>
+
+        <div className="flex items-center gap-2">
+          {project.liveLink && (
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-500/30 py-2 px-3 rounded-xl transition-colors min-h-[38px]"
+            >
+              <span>{btnVisit}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+          {project.repoLink && (
+            <a
+              href={project.repoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-2 rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111624] transition-colors min-h-[38px] min-w-[38px]"
+              title="GitHub Repository"
+              aria-label="GitHub Repository"
+            >
+              <GithubIcon />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+});
+
+const ProjectCard = memo(({ project, onOpenCaseStudy, btnTryDemo, btnVisit, lang }) => {
   const description = (lang === 'en' && project.descEn) ? project.descEn : project.desc;
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ transform, transition: transform ? 'transform 0.05s ease-out' : 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)' }}
-      className="bg-white dark:bg-[#111624] border border-slate-200/90 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden transition-all duration-300 shadow-sm hover:shadow-card-hover dark:hover:shadow-card-hover-dark group transform-gpu-safe"
-    >
-      {/* Holographic Glare Sheen Overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300 z-10"
-        style={{
-          opacity: glare.opacity,
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(56, 189, 248, 0.12) 0%, transparent 65%)`,
-        }}
-      />
+    <article className="bg-white dark:bg-[#111624] border border-slate-200/90 dark:border-[#1E293B] hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-2xl overflow-hidden flex flex-col justify-between h-full transition-all duration-200 shadow-sm hover:shadow-md group">
       <div>
-        <div className="flex justify-between items-start gap-2 mb-3.5">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 bg-blue-50 dark:bg-blue-950/60 py-0.5 px-2.5 rounded-md border border-blue-200 dark:border-blue-800/80">
-            {project.role}
-          </span>
-          {project.badge && (
-            <span className="text-xs font-mono font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 py-0.5 px-2.5 rounded-md border border-amber-200 dark:border-amber-800/80 flex items-center gap-1 flex-shrink-0">
-              <Sparkles className="w-3 h-3" />
-              {project.badge}
+        {project.image && (
+          <div
+            onClick={() => onOpenCaseStudy(project)}
+            className="aspect-[16/10] w-full overflow-hidden border-b border-slate-200 dark:border-[#1E293B] bg-slate-100 dark:bg-[#0B0F19] cursor-pointer relative"
+          >
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        )}
+
+        <div className="p-5 sm:p-6">
+          <div className="flex justify-between items-center gap-2 mb-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+              {project.role}
             </span>
-          )}
-        </div>
+            <StatusBadge status={project.status} />
+          </div>
 
-        <h3 className="text-lg sm:text-xl font-space font-bold text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
-          {project.title}
-        </h3>
+          <h3 className="text-lg font-space font-bold text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+            {project.title}
+          </h3>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-          {description}
-        </p>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            {description}
+          </p>
 
-        {/* Tech tags */}
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.tech.map((tItem, idx) => (
-            <span
-              key={idx}
-              className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#161D2E] border border-slate-200/80 dark:border-[#1E293B] py-0.5 px-2 rounded-md"
-            >
-              {tItem}
-            </span>
-          ))}
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 4).map((tItem, idx) => (
+              <span
+                key={idx}
+                className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#161D2E] border border-slate-200/80 dark:border-[#1E293B] py-0.5 px-2 rounded-md"
+              >
+                {tItem}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Card Action Buttons */}
-      <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-slate-100 dark:border-[#1E293B] mt-auto">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-6 py-3.5 border-t border-slate-100 dark:border-[#1E293B] bg-slate-50/50 dark:bg-[#0E131F]/60 mt-auto">
         <button
           onClick={() => onOpenCaseStudy(project)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold font-space text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-[#161D2E] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-[#1E293B] py-2 px-3 rounded-xl transition-all min-h-[38px]"
-          title="Lihat Diagram Arsitektur & Case Study"
+          className="inline-flex items-center gap-1.5 text-xs font-bold font-space text-slate-700 dark:text-slate-200 bg-white dark:bg-[#161D2E] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-[#1E293B] py-2 px-3 rounded-xl transition-colors min-h-[38px]"
         >
           <Layers className="w-3.5 h-3.5 flex-shrink-0 text-blue-600 dark:text-sky-400" />
-          <span>{lang === 'en' ? 'Architecture' : 'Arsitektur'}</span>
+          <span>{btnTryDemo}</span>
         </button>
 
-        {project.demoTab && (
-          <button
-            onClick={() => onOpenSandboxDemo(project.demoTab)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold font-space text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2 px-3.5 rounded-xl shadow-sm transition-all hover:scale-105 min-h-[38px]"
-          >
-            <Play className="w-3.5 h-3.5 fill-white flex-shrink-0" />
-            <span>{btnTryDemo}</span>
-          </button>
-        )}
+        <div className="flex items-center gap-1.5">
+          {project.liveLink && (
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-500/30 py-2 px-2.5 rounded-xl transition-colors min-h-[38px]"
+            >
+              <span>{btnVisit}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
 
-        {project.liveLink && (
-          <a
-            href={project.liveLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-500/30 py-2 px-3 rounded-xl transition-colors min-h-[38px]"
-          >
-            <span>{btnVisit}</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        )}
-
-        {project.repoLink && (
-          <a
-            href={project.repoLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-2 rounded-xl transition-colors min-h-[38px]"
-            title="Buka Repository GitHub"
-            aria-label="GitHub Repository"
-          >
-            <GithubIcon />
-          </a>
-        )}
+          {project.repoLink && (
+            <a
+              href={project.repoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-2 rounded-xl transition-colors min-h-[38px] min-w-[38px]"
+              title="GitHub Repository"
+              aria-label="GitHub Repository"
+            >
+              <GithubIcon />
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 });
 
 function Projects() {
-  const { t, setSelectedProjectForModal, playSound, lang, jumpToChapter } = usePortfolio();
+  const { t, setSelectedProjectForModal, playSound, lang } = usePortfolio();
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -175,17 +270,17 @@ function Projects() {
     });
   }, [activeCategory, searchQuery, lang]);
 
-  const handleOpenSandbox = useCallback(() => {
-    playSound('tab');
-    jumpToChapter('04');
-  }, [jumpToChapter, playSound]);
+  const handleOpenCaseStudy = useCallback((project) => {
+    playSound('modal');
+    setSelectedProjectForModal(project);
+  }, [playSound, setSelectedProjectForModal]);
 
-  // Landmark Projects for Bento Showcase
-  const landmarkProjects = useMemo(() => {
+  const featuredProjects = useMemo(() => {
     return [
       ALL_PROJECTS.find(p => p.id === 'posturelens'),
       ALL_PROJECTS.find(p => p.id === 'vaultsentinel'),
       ALL_PROJECTS.find(p => p.id === 'vibedoc'),
+      ALL_PROJECTS.find(p => p.id === 'salin-gaya-web'),
     ].filter(Boolean);
   }, []);
 
@@ -200,97 +295,47 @@ function Projects() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight">
             {t.projects.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
             {t.projects.subtitle}
           </p>
         </div>
 
-        {/* Instant Search Bar */}
+        {/* Search Input */}
         <div className="w-full md:w-80 relative">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.projects.searchPlaceholder}
+            aria-label={t.projects.searchPlaceholder}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#1E293B] focus:border-blue-600 dark:focus:border-sky-400 outline-none font-semibold text-xs md:text-sm text-slate-900 dark:text-white bg-white dark:bg-[#111624] shadow-sm transition-colors min-h-[44px]"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
         </div>
       </div>
 
-      {/* Landmark Featured Bento Tier (Shown when not filtering) */}
+      {/* Featured UI/UX & Systems Showcase */}
       {!searchQuery && activeCategory === 'all' && (
-        <div className="mb-14">
+        <div className="mb-16">
           <div className="flex items-center justify-between mb-5">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Landmark Systems Spotlight
+              {lang === 'en' ? 'Featured UI/UX & System Captures' : 'Sorotan UI/UX & Sistem Utama'}
             </span>
             <span className="text-xs font-mono text-blue-600 dark:text-sky-400 font-semibold">
-              Core Technical Showcase
+              {lang === 'en' ? 'Click preview to inspect specs' : 'Klik pratinjau untuk detail'}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {landmarkProjects.map((project, idx) => (
-              <div
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {featuredProjects.map((project) => (
+              <FeaturedProjectCard
                 key={project.id}
-                className={`p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] shadow-sm hover:border-blue-500/70 dark:hover:border-blue-500/70 transition-all flex flex-col justify-between ${
-                  idx === 0 ? 'md:col-span-2' : 'md:col-span-1'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-mono font-bold uppercase py-0.5 px-2.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200 dark:border-blue-800">
-                      {project.role}
-                    </span>
-                    <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 py-0.5 px-2 rounded border border-emerald-500/30">
-                      {project.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-space font-extrabold text-slate-900 dark:text-white mb-2">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                    {lang === 'en' ? project.descEn : project.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {project.tech.map((tItem, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#161D2E] py-0.5 px-2 rounded-md"
-                      >
-                        {tItem}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-[#1E293B]">
-                  <button
-                    onClick={() => {
-                      playSound('modal');
-                      setSelectedProjectForModal(project);
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs font-space font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-[#161D2E] hover:bg-slate-200 dark:hover:bg-slate-700 py-2.5 px-4 rounded-xl transition-all"
-                  >
-                    <Layers className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-                    <span>Deep-Dive Arsitektur</span>
-                  </button>
-
-                  {project.demoTab && (
-                    <button
-                      onClick={() => handleOpenSandbox(project.demoTab)}
-                      className="inline-flex items-center gap-1.5 text-xs font-space font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2.5 px-4 rounded-xl shadow-sm transition-all"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-white" />
-                      <span>Buka di Journey</span>
-                    </button>
-                  )}
-                </div>
-              </div>
+                project={project}
+                onOpenCaseStudy={handleOpenCaseStudy}
+                btnTryDemo={t.projects.btnTryDemo}
+                btnVisit={t.projects.btnVisit}
+                lang={lang}
+              />
             ))}
           </div>
         </div>
@@ -306,7 +351,7 @@ function Projects() {
                 setActiveCategory(cat.id);
                 playSound('tab');
               }}
-              className={`flex items-center gap-2 py-2 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-space font-semibold transition-all duration-150 min-h-[38px] ${
+              className={`flex items-center gap-2 py-2 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-space font-semibold transition-all duration-150 min-h-[40px] ${
                 activeCategory === cat.id
                   ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold shadow-sm'
                   : 'bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -323,27 +368,23 @@ function Projects() {
         </div>
 
         <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-          Showing {filteredProjects.length} of {ALL_PROJECTS.length} systems
+          {lang === 'en'
+            ? `Showing ${filteredProjects.length} of ${ALL_PROJECTS.length} projects`
+            : `Menampilkan ${filteredProjects.length} dari ${ALL_PROJECTS.length} proyek`}
         </span>
       </div>
 
       {/* Complete Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProjects.map((project) => (
-          <div key={project.id} className="h-full">
-            <ProjectCard
-              project={project}
-              onOpenSandboxDemo={handleOpenSandbox}
-              onOpenCaseStudy={(proj) => {
-                playSound('modal');
-                setSelectedProjectForModal(proj);
-              }}
-              btnTryDemo={t.projects.btnTryDemo}
-              btnVisit={t.projects.btnVisit}
-              btnGitHub={t.projects.btnGitHub}
-              lang={lang}
-            />
-          </div>
+          <ProjectCard
+            key={project.id}
+            project={project}
+            onOpenCaseStudy={handleOpenCaseStudy}
+            btnTryDemo={t.projects.btnTryDemo}
+            btnVisit={t.projects.btnVisit}
+            lang={lang}
+          />
         ))}
       </div>
 
