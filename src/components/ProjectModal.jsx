@@ -1,9 +1,11 @@
-import React, { useEffect, memo } from 'react';
+import React, { useState, useEffect, useCallback, useRef, memo } from 'react';
 import {
   X, ExternalLink, ShieldCheck, GitBranch,
-  Layers, CheckCircle2, ArrowRight, Check
+  Layers, CheckCircle2, ArrowRight, Check,
+  ChevronLeft, ChevronRight, ZoomIn, ZoomOut
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { ALL_PROJECTS } from '../data/projectsData';
 import { CASE_STUDIES } from '../data/projectCaseStudies';
 
 function ProjectModal() {
@@ -14,16 +16,118 @@ function ProjectModal() {
     lang,
   } = usePortfolio();
 
+  const [isImageZoomed, setIsImageZoomed] = useState(false);
+  const [panPos, setPanPos] = useState({ x: 50, y: 50 });
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const touchStartRef = useRef(null);
+  const dragAxisRef = useRef(null); // 'x' | 'y' | null
+
+  const currentIndex = selectedProjectForModal
+    ? ALL_PROJECTS.findIndex((p) => p.id === selectedProjectForModal.id)
+    : -1;
+
+  const goToRelativeProject = useCallback(
+    (delta) => {
+      if (currentIndex < 0) return;
+      const nextIndex = (currentIndex + delta + ALL_PROJECTS.length) % ALL_PROJECTS.length;
+      setIsImageZoomed(false);
+      setPanPos({ x: 50, y: 50 });
+      setDragOffset({ x: 0, y: 0 });
+      playSound('tab');
+      setSelectedProjectForModal(ALL_PROJECTS[nextIndex]);
+    },
+    [currentIndex, playSound, setSelectedProjectForModal]
+  );
+
+  const handleClose = useCallback(() => {
+    setIsImageZoomed(false);
+    setDragOffset({ x: 0, y: 0 });
+    setSelectedProjectForModal(null);
+    playSound('click');
+  }, [playSound, setSelectedProjectForModal]);
+
   useEffect(() => {
+    if (!selectedProjectForModal) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && selectedProjectForModal) {
-        setSelectedProjectForModal(null);
-        playSound('click');
+      if (e.key === 'Escape') {
+        handleClose();
+      } else if (e.key === 'ArrowRight') {
+        goToRelativeProject(1);
+      } else if (e.key === 'ArrowLeft') {
+        goToRelativeProject(-1);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProjectForModal, setSelectedProjectForModal, playSound]);
+  }, [selectedProjectForModal, handleClose, goToRelativeProject]);
+
+  // Reset zoom when project changes
+  useEffect(() => {
+    setIsImageZoomed(false);
+    setPanPos({ x: 50, y: 50 });
+  }, [selectedProjectForModal?.id]);
+
+  // Touch Gesture Handler: Horizontal Swipe (Prev/Next Project) & Vertical Pull-Down (Dismiss)
+  const handleTouchStart = (e) => {
+    if (isImageZoomed || e.touches.length !== 1) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      time: Date.now(),
+    };
+    dragAxisRef.current = null;
+    setIsDragging(true);
+  };
+
+  const handleTouchMove = (e) => {
+    if (!touchStartRef.current || isImageZoomed || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - touchStartRef.current.x;
+    const dy = e.touches[0].clientY - touchStartRef.current.y;
+
+    if (!dragAxisRef.current) {
+      if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
+        dragAxisRef.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+    }
+
+    if (dragAxisRef.current === 'x') {
+      // Natural rubber-band resistance for horizontal project swipe
+      setDragOffset({ x: dx * 0.45, y: 0 });
+    } else if (dragAxisRef.current === 'y' && dy > 0) {
+      // Only allow pull-down dismissal when scrolled to top of modal body
+      setDragOffset({ x: 0, y: dy * 0.6 });
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartRef.current) return;
+    const { x, y } = dragOffset;
+    const axis = dragAxisRef.current;
+    touchStartRef.current = null;
+    dragAxisRef.current = null;
+    setIsDragging(false);
+
+    if (axis === 'x' && Math.abs(x) > 48) {
+      goToRelativeProject(x < 0 ? 1 : -1);
+      return;
+    }
+
+    if (axis === 'y' && y > 85) {
+      handleClose();
+      return;
+    }
+
+    setDragOffset({ x: 0, y: 0 });
+  };
+
+  const handleImagePointerMove = (e) => {
+    if (!isImageZoomed) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setPanPos({ x, y });
+  };
 
   if (!selectedProjectForModal) return null;
 
@@ -64,6 +168,8 @@ function ProjectModal() {
     techTitle: 'Technologies Used',
     viewGithub: 'View Code on GitHub',
     visitLive: 'Visit Live Site',
+    zoomHint: 'Click to inspect UI',
+    zoomOutHint: 'Move pointer to pan • Click to reset',
   } : {
     highlightsTitle: 'Sorotan Fitur & UI/UX',
     pipelineTitle: 'Arsitektur & Alur Data',
@@ -73,25 +179,36 @@ function ProjectModal() {
     techTitle: 'Teknologi yang Digunakan',
     viewGithub: 'Lihat Kode di GitHub',
     visitLive: 'Buka Situs Live',
+    zoomHint: 'Klik untuk perbesar UI',
+    zoomOutHint: 'Geser kursor untuk melihat detail • Klik untuk reset',
   };
 
   const description = (lang === 'en' && project.descEn) ? project.descEn : project.desc;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div
-        className="fixed inset-0"
-        onClick={() => {
-          setSelectedProjectForModal(null);
-          playSound('click');
-        }}
-      />
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md animate-backdrop-fade overflow-y-auto">
+      <div className="fixed inset-0" onClick={handleClose} />
 
-      <div className="relative w-full max-w-3xl bg-white dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto z-10 max-h-[90vh]">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-[#1E293B] bg-slate-50/70 dark:bg-[#111624]/60">
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        style={{
+          transform: `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0)`,
+          opacity: dragOffset.y > 0 ? Math.max(0.4, 1 - dragOffset.y / 260) : 1,
+          transition: isDragging ? 'none' : 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease',
+        }}
+        className="relative w-full max-w-3xl bg-white dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto z-10 max-h-[90vh] animate-modal-spring"
+      >
+        {/* Subtle Mobile Drag Handle */}
+        <div className="sm:hidden flex justify-center pt-2 pb-0.5 bg-slate-50/70 dark:bg-[#111624]/60">
+          <span className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+        </div>
+
+        {/* Modal Header with Prev/Next Gesture Controls */}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-100 dark:border-[#1E293B] bg-slate-50/70 dark:bg-[#111624]/60">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold font-mono uppercase tracking-wider text-blue-600 dark:text-sky-400 bg-blue-50 dark:bg-blue-950/60 py-1 px-3 rounded-lg border border-blue-200 dark:border-blue-800">
+            <span className="text-xs font-bold font-mono uppercase tracking-wider text-blue-600 dark:text-sky-400 bg-blue-50 dark:bg-blue-950/60 py-1 px-2.5 sm:px-3 rounded-lg border border-blue-200 dark:border-blue-800">
               {project.role}
             </span>
             {project.status && (
@@ -101,21 +218,43 @@ function ProjectModal() {
             )}
           </div>
 
-          <button
-            onClick={() => {
-              setSelectedProjectForModal(null);
-              playSound('click');
-            }}
-            aria-label="Close modal"
-            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#161D2E] text-slate-500 dark:text-slate-400 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {/* Project Switcher Controls (← / →) */}
+            <div className="inline-flex items-center bg-white dark:bg-[#161D2E] border border-slate-200 dark:border-[#1E293B] rounded-xl p-0.5 mr-1">
+              <button
+                onClick={() => goToRelativeProject(-1)}
+                aria-label="Previous project"
+                title="Proyek Sebelumnya (←)"
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors active:scale-90"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 px-1.5 select-none">
+                {currentIndex + 1}/{ALL_PROJECTS.length}
+              </span>
+              <button
+                onClick={() => goToRelativeProject(1)}
+                aria-label="Next project"
+                title="Proyek Berikutnya (→)"
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors active:scale-90"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <button
+              onClick={handleClose}
+              aria-label="Close modal"
+              className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#161D2E] text-slate-500 dark:text-slate-400 transition-colors active:scale-90"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
-          {/* UI/UX Capture Frame */}
+        <div className="p-5 sm:p-8 overflow-y-auto space-y-6">
+          {/* Interactive Zoom-to-Inspect UI/UX Capture Frame */}
           {project.image && (
             <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-[#1E293B] bg-slate-100 dark:bg-[#0B0F19]">
               <div className="flex items-center justify-between px-3.5 py-2 bg-slate-50 dark:bg-[#161D2E] border-b border-slate-200 dark:border-[#1E293B]">
@@ -124,16 +263,33 @@ function ProjectModal() {
                   <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
                   <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
                 </div>
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  UI/UX Capture • {project.title}
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-[260px]">
+                  {isImageZoomed ? labels.zoomOutHint : labels.zoomHint}
                 </span>
-                <span className="w-8" />
+                <button
+                  onClick={() => setIsImageZoomed((prev) => !prev)}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-blue-600 dark:text-sky-400 hover:underline"
+                  aria-label={isImageZoomed ? 'Zoom out UI capture' : 'Zoom in UI capture'}
+                >
+                  {isImageZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
+                </button>
               </div>
-              <img
-                src={project.image}
-                alt={`${project.title} UI/UX`}
-                className="w-full h-auto max-h-[340px] object-cover object-top"
-              />
+              <div
+                onClick={() => setIsImageZoomed((prev) => !prev)}
+                onMouseMove={handleImagePointerMove}
+                className={`overflow-hidden select-none ${isImageZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+              >
+                <img
+                  src={project.image}
+                  alt={`${project.title} UI/UX`}
+                  style={{
+                    transformOrigin: `${panPos.x}% ${panPos.y}%`,
+                    transform: isImageZoomed ? 'scale(1.65)' : 'scale(1)',
+                    transition: isImageZoomed ? 'transform 0.18s ease-out' : 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
+                  className="w-full h-auto max-h-[360px] object-cover object-top"
+                />
+              </div>
             </div>
           )}
 
@@ -279,7 +435,7 @@ function ProjectModal() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSound('click')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2 px-4 rounded-xl shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover py-2 px-4 rounded-xl shadow-sm transition-colors active:scale-95"
               >
                 <span>{labels.visitLive}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
