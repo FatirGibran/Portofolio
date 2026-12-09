@@ -6,14 +6,14 @@ import { playSynthesizedChime } from '../utils/audio';
 export const PortfolioContext = createContext();
 
 export function PortfolioProvider({ children }) {
-  // 1. Theme State (light / dark)
+  // 1. Theme State (light / dark) — default to dark Emerald-Obsidian canvas
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('fatir_portfolio_theme');
       if (savedTheme) return savedTheme;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return 'dark';
     }
-    return 'light';
+    return 'dark';
   });
 
   // 2. Language State (id / en)
