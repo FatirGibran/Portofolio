@@ -9,8 +9,8 @@ function DirectPortfolio() {
   return (
     <main>
       <Hero />
-      <Projects />
       <About />
+      <Projects />
       <Keterampilan />
       <Footer />
     </main>
