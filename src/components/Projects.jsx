@@ -222,6 +222,14 @@ function Projects() {
     [filteredProjects]
   );
 
+  const spotlightProjects = useMemo(
+    () =>
+      ['posturelens', 'vaultsentinel', 'vibedoc', 'salin-gaya-web']
+        .map((id) => ALL_PROJECTS.find((p) => p.id === id))
+        .filter(Boolean),
+    []
+  );
+
   const handleOpenCaseStudy = useCallback((project) => {
     playSound('modal');
     setSelectedProjectForModal(project);
@@ -229,6 +237,77 @@ function Projects() {
 
   return (
     <section id="proyek" className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]">
+      {/* Visual Archive Folder & Orbiting UI Captures (Inspired by Reel Sec 5) */}
+      {!searchQuery && activeCategory === 'all' && spotlightProjects.length >= 4 && (
+        <div className="relative py-12 sm:py-16 mb-16 rounded-3xl bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-[#1D2330] overflow-hidden archive-shadow">
+          {/* Oversized Visual Archive Backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+          >
+            <span className="font-space font-extrabold tracking-tighter text-[12vw] sm:text-[96px] lg:text-[128px] leading-none text-slate-900/[0.04] dark:text-white/[0.035] whitespace-nowrap">
+              Visual Archive
+            </span>
+          </div>
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 grid grid-cols-2 md:grid-cols-5 gap-4 items-center">
+            {/* Left Floating Captures */}
+            <div className="col-span-2 md:col-span-2 grid grid-cols-2 gap-3 sm:gap-4">
+              {spotlightProjects.slice(0, 2).map((proj, i) => (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => handleOpenCaseStudy(proj)}
+                  className={`text-left bg-canvas-light dark:bg-[#090B10] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast ${
+                    i === 0 ? '-rotate-3' : 'rotate-3 mt-4'
+                  } hover:rotate-0 hover:-translate-y-1.5 active:scale-95 group`}
+                >
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden">
+                    <img src={proj.image} alt={proj.title} decoding="async" className="w-full h-full object-cover object-top" />
+                  </div>
+                  <span className="block px-1.5 pt-1.5 pb-0.5 text-[11px] font-space font-bold text-slate-900 dark:text-white truncate group-hover:text-cobalt dark:group-hover:text-sky-400">
+                    {proj.title}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Center Blue Archive Folder */}
+            <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center py-4">
+              <div className="relative w-24 h-20 rounded-2xl bg-gradient-to-b from-[#4DA3FF] to-[#0052CC] shadow-lg flex flex-col items-center justify-center text-white spring-transition-fast hover:scale-105">
+                <div className="absolute -top-2 left-2.5 w-9 h-3 rounded-t-lg bg-[#4DA3FF]" />
+                <span className="font-space font-extrabold text-xl leading-none">20</span>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-white/85 mt-0.5">Works</span>
+              </div>
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-3 text-center">
+                {lang === 'en' ? '12 UI/UX Captures' : '12 Tangkapan UI/UX'}
+              </span>
+            </div>
+
+            {/* Right Floating Captures */}
+            <div className="col-span-2 md:col-span-2 grid grid-cols-2 gap-3 sm:gap-4">
+              {spotlightProjects.slice(2, 4).map((proj, i) => (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => handleOpenCaseStudy(proj)}
+                  className={`text-left bg-canvas-light dark:bg-[#090B10] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast ${
+                    i === 0 ? 'rotate-2 -mt-2' : '-rotate-2 mt-3'
+                  } hover:rotate-0 hover:-translate-y-1.5 active:scale-95 group`}
+                >
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden">
+                    <img src={proj.image} alt={proj.title} decoding="async" className="w-full h-full object-cover object-top" />
+                  </div>
+                  <span className="block px-1.5 pt-1.5 pb-0.5 text-[11px] font-space font-bold text-slate-900 dark:text-white truncate group-hover:text-cobalt dark:group-hover:text-sky-400">
+                    {proj.title}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Archive Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
