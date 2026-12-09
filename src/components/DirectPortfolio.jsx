@@ -1,9 +1,9 @@
 import React, { memo } from 'react';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
-import About from './components/About';
-import Keterampilan from './components/Keterampilan';
-import Footer from './components/Footer';
+import Hero from './Hero';
+import Projects from './Projects';
+import About from './About';
+import Keterampilan from './Keterampilan';
+import Footer from './Footer';
 
 function DirectPortfolio() {
   return (
