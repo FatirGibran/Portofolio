@@ -8,27 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        // OBSIDIAN NOIR MASTER PALETTE
-        'obsidian': '#08090D',
-        'carbon': '#11131B',
-        'midnight': '#151D35',
-        'electric-indigo': '#5146E5',
-        'ultraviolet': '#963CFF',
-        'aurora-cyan': '#43D9E8',
-        'liquid-silver': '#C9D0DF',
-        'champagne': '#D8B77A',
-        'soft-white': '#F1F0F5',
-
-        'canvas-light': '#F8F9FB',
-        'canvas-dark': '#08090D',
+        // Clean Visual Archive Palette
+        'canvas-light': '#FAFAFA',
+        'canvas-dark': '#090B10',
         'surface-light': '#FFFFFF',
-        'surface-dark': '#11131B',
-        'surface-elevated-dark': '#151D35',
-        'border-subtle-light': '#E2E8F0',
-        'border-subtle-dark': 'rgba(201, 208, 223, 0.12)',
-        'cobalt': '#5146E5',
-        'cobalt-hover': '#4338CA',
-        'cobalt-glow': 'rgba(81, 70, 229, 0.35)',
+        'surface-dark': '#11141B',
+        'surface-elevated-dark': '#161B26',
+        'border-subtle-light': '#EAECEF',
+        'border-subtle-dark': '#1D2330',
+        'cobalt': '#0066FF',
+        'cobalt-hover': '#0052CC',
+        'cobalt-glow': 'rgba(0, 102, 255, 0.18)',
 
         // Compat aliases used across components
         'pastel-bg': '#F8F9FB',
