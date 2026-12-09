@@ -1,144 +1,203 @@
-import React, { useState, useEffect, useRef, memo } from 'react';
-import { ArrowRight, FolderOpen } from 'lucide-react';
+import React, { useState, useCallback, memo } from 'react';
+import { ArrowRight, MapPin, RotateCw } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 function Hero() {
   const { t, lang, playSound } = usePortfolio();
-  const [scrollY, setScrollY] = useState(0);
-  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
-  const canMotionRef = useRef(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [isFlipped, setIsFlipped] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    canMotionRef.current = !reduced;
-    if (reduced) return;
-
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setScrollY(Math.min(window.scrollY, 600));
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+  const handleCardMove = useCallback((e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 16, ry: x * 18 });
   }, []);
 
-  const handlePointerMove = (e) => {
-    if (!canMotionRef.current) return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setPointerOffset({ x: nx * 10, y: ny * 8 });
-  };
-
-  const handlePointerLeave = () => {
-    setPointerOffset({ x: 0, y: 0 });
-  };
+  const handleCardLeave = useCallback(() => {
+    setTilt({ rx: 0, ry: 0 });
+  }, []);
 
   return (
     <header
       id="hero"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden pt-10 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto min-h-[82vh] flex flex-col justify-between"
+      className="relative overflow-hidden emerald-ambient pt-8 pb-20 sm:pt-12 sm:pb-28 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto min-h-[82vh] flex items-center"
     >
-      {/* Top Row: Compact Intro Tag + Status */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 z-20">
-        <p className="font-space font-semibold text-sm sm:text-base text-slate-700 dark:text-slate-300">
-          {lang === 'en' ? "Hello, I'm Fatir Gibran" : 'Halo, Saya Fatir Gibran'}
-        </p>
-        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-          {t.hero.statusBadge}
-        </span>
-      </div>
-
-      {/* Center Stage: Giant Backdrop Name + Highlighted Large Portrait */}
-      <div className="relative my-6 sm:my-10 flex flex-col items-center justify-center min-h-[340px] sm:min-h-[440px]">
-        {/* Giant Horizontal Backdrop Typography */}
-        <div
-          aria-hidden="true"
-          style={{
-            transform: `translate3d(${-pointerOffset.x * 0.6}px, ${scrollY * 0.14 - pointerOffset.y * 0.4}px, 0)`,
-          }}
-          className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center overflow-hidden z-0 transition-transform duration-300 ease-out"
-        >
-          <span className="font-space font-extrabold tracking-tighter text-[15.5vw] sm:text-[138px] lg:text-[184px] leading-none text-slate-900/[0.06] dark:text-white/[0.055] whitespace-nowrap">
-            Fatir Gibran
-          </span>
-        </div>
-
-        {/* Highlighted Large Portrait Layered in Front of Giant Text */}
-        <div
-          style={{
-            transform: `translate3d(${pointerOffset.x * 0.4}px, ${scrollY * -0.06 + pointerOffset.y * 0.3}px, 0)`,
-          }}
-          className="relative z-10 w-64 sm:w-80 md:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden bg-slate-100 dark:bg-[#11141B] border border-slate-200/80 dark:border-[#1D2330] archive-shadow transition-transform duration-300 ease-out"
-        >
-          <picture>
-            <source srcSet="Image/fotomuka.webp" type="image/webp" />
-            <img
-              src="Image/fotomuka.jpg"
-              alt="Fatir Gibran"
-              width="340"
-              height="425"
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-cover object-top"
-              onError={(e) => {
-                e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=800&q=80';
-              }}
-            />
-          </picture>
-          {/* Soft Bottom Fade into Canvas (matching video's feathered bottom) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-canvas-light/95 via-canvas-light/40 to-transparent dark:from-canvas-dark/95 dark:via-canvas-dark/40" />
-          <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs font-mono">
-            <span className="font-bold text-slate-900 dark:text-white">
-              Telkom University Purwokerto
-            </span>
-            <span className="text-cobalt dark:text-sky-400 font-semibold">
-              2023 – 2026
-            </span>
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Left: Split Solid + Hollow Name & Editorial Intro */}
+        <div className="lg:col-span-7 text-left">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-teal-600 dark:text-teal-400 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
+            <span>{lang === 'en' ? 'hello, i am' : 'halo, saya'}</span>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom Row: Concise Editorial Pitch + Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end z-20 pt-4 border-t border-slate-200/70 dark:border-[#1D2330]">
-        <div className="md:col-span-7">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug mb-2">
-            {lang === 'en'
-              ? 'Full-Stack Engineering, On-Device Edge AI & Local Security.'
-              : 'Rekayasa Full-Stack, Edge AI Lokal & Keamanan Sistem.'}
+          <h1 className="font-space font-extrabold leading-[0.95] tracking-tight mb-5 select-none">
+            <span className="block text-5xl sm:text-7xl lg:text-[5.25rem] text-slate-900 dark:text-white">
+              FATIR
+            </span>
+            <span className="block text-5xl sm:text-7xl lg:text-[5.25rem] text-hollow mt-1">
+              GIBRAN
+            </span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+
+          <p className="text-sm sm:text-base font-space font-medium text-slate-600 dark:text-slate-300 mb-4">
+            {lang === 'en' ? 'Informatics Engineering Student • ' : 'Mahasiswa Teknik Informatika • '}
+            <span className="text-teal-600 dark:text-teal-400 font-bold">
+              Full-Stack &amp; Edge AI
+            </span>
+          </p>
+
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-6">
             {t.hero.bio}
           </p>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400 mb-8">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-teal-500" />
+              Purwokerto, ID
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              {lang === 'en' ? 'Available for work' : 'Terbuka untuk kolaborasi'}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#proyek"
+              onClick={() => playSound('tab')}
+              className="inline-flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-space font-bold py-3 px-6 rounded-xl text-sm spring-transition-fast active:scale-95 shadow-lg shadow-teal-500/20 min-h-[46px]"
+            >
+              <span>{lang === 'en' ? 'View Projects' : 'Lihat Proyek'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="#kontak"
+              onClick={() => playSound('click')}
+              className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#0B1714] border border-slate-200 dark:border-[#18332B] hover:border-teal-500/60 text-slate-800 dark:text-slate-200 font-space font-semibold py-3 px-6 rounded-xl text-sm spring-transition-fast active:scale-95 min-h-[46px]"
+            >
+              <span>{t.hero.ctaProjects}</span>
+            </a>
+          </div>
         </div>
 
-        <div className="md:col-span-5 flex flex-wrap md:justify-end items-center gap-3">
-          <a
-            href="#proyek"
-            onClick={() => playSound('tab')}
-            className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 font-space font-semibold py-3 px-5 rounded-xl text-sm spring-transition-fast active:scale-95 min-h-[46px]"
-          >
-            <FolderOpen className="w-4 h-4 text-cobalt dark:text-cobalt" />
-            <span>{lang === 'en' ? 'Visual Archive (20)' : 'Arsip Karya (20)'}</span>
-          </a>
+        {/* Right: Hanging 3D Interactive Lanyard ID Card (Inspired by TikTok Video) */}
+        <div className="lg:col-span-5 flex flex-col items-center justify-start relative pt-2 lg:-mt-16">
+          <div className="animate-lanyard-sway flex flex-col items-center">
+            {/* Lanyard Strap */}
+            <div className="w-9 h-24 sm:h-28 bg-gradient-to-b from-slate-900 via-[#0E1B18] to-slate-800 border-x border-slate-700/60 flex flex-col items-center justify-center overflow-hidden shadow-md">
+              <span className="text-[8px] font-mono tracking-[0.25em] text-teal-400/70 -rotate-90 whitespace-nowrap select-none">
+                FATIR GIBRAN • DEV
+              </span>
+            </div>
 
-          <a
-            href="#kontak"
-            onClick={() => playSound('click')}
-            className="inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobalt-hover text-white font-space font-semibold py-3 px-5 rounded-xl text-sm spring-transition-fast active:scale-95 min-h-[46px]"
-          >
-            <span>{t.hero.ctaProjects}</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+            {/* Metal Swivel Clip */}
+            <div className="w-7 h-5 rounded-md bg-gradient-to-b from-slate-300 to-slate-500 border border-slate-600 shadow-sm flex items-center justify-center -mt-1 z-10">
+              <div className="w-3 h-1.5 rounded-full bg-slate-800" />
+            </div>
+
+            {/* Interactive 3D ID Badge */}
+            <div
+              onMouseMove={handleCardMove}
+              onMouseLeave={handleCardLeave}
+              onClick={() => {
+                playSound('tab');
+                setIsFlipped((prev) => !prev);
+              }}
+              title={lang === 'en' ? 'Click to flip ID pass' : 'Klik untuk membalik kartu ID'}
+              style={{
+                transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry + (isFlipped ? 180 : 0)}deg)`,
+                transformStyle: 'preserve-3d',
+                transition: tilt.rx === 0 && tilt.ry === 0 ? 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)' : 'transform 0.08s ease-out',
+              }}
+              className="relative w-64 sm:w-72 h-[370px] sm:h-[400px] -mt-1 cursor-pointer select-none"
+            >
+              {/* Front Face */}
+              <div
+                style={{ backfaceVisibility: 'hidden' }}
+                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#0F241E] via-[#091512] to-[#050C0A] border border-[#1E3F35] p-5 flex flex-col justify-between archive-shadow overflow-hidden"
+              >
+                {/* Slot Hole */}
+                <div className="w-10 h-2 rounded-full bg-[#050C0A] border border-[#1E3F35] mx-auto mb-2" />
+
+                {/* Top Header */}
+                <div className="flex items-center justify-between text-[10px] font-mono text-teal-400/90 uppercase tracking-widest">
+                  <span>ID // 2026</span>
+                  <span>TUP • IF</span>
+                </div>
+
+                {/* Portrait */}
+                <div className="relative my-3 mx-auto w-36 h-40 sm:w-40 sm:h-44 rounded-2xl overflow-hidden border border-teal-500/30 bg-[#050C0A]">
+                  <picture>
+                    <source srcSet="Image/fotomuka.webp" type="image/webp" />
+                    <img
+                      src="Image/fotomuka.jpg"
+                      alt="Fatir Gibran"
+                      className="w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&q=80';
+                      }}
+                    />
+                  </picture>
+                </div>
+
+                {/* Name & Role */}
+                <div className="text-center">
+                  <div className="font-space font-extrabold text-xl text-white tracking-tight">
+                    FATIR GIBRAN
+                  </div>
+                  <div className="text-xs font-mono font-bold text-teal-400 uppercase tracking-widest mt-0.5">
+                    SOFTWARE &amp; EDGE AI
+                  </div>
+                </div>
+
+                {/* Footer Pill */}
+                <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>fatirgibran.my.id</span>
+                  <span className="inline-flex items-center gap-1 text-teal-400">
+                    <RotateCw className="w-3 h-3" />
+                    Flip
+                  </span>
+                </div>
+              </div>
+
+              {/* Back Face */}
+              <div
+                style={{
+                  backfaceVisibility: 'hidden',
+                  transform: 'rotateY(180deg)',
+                }}
+                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#0B1714] via-[#07110E] to-[#050C0A] border border-teal-500/40 p-6 flex flex-col justify-between archive-shadow"
+              >
+                <div className="w-10 h-2 rounded-full bg-[#050C0A] border border-[#1E3F35] mx-auto" />
+
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-teal-400 block mb-2">
+                    Engineering Credentials
+                  </span>
+                  <h3 className="font-space font-bold text-lg text-white mb-3">
+                    Core Focus
+                  </h3>
+                  <ul className="space-y-2 text-xs font-mono text-slate-300">
+                    <li>• Next.js 15 / React 19 / TS</li>
+                    <li>• Python / FastAPI / Go</li>
+                    <li>• MediaPipe WASM / YOLOv8</li>
+                    <li>• AES-128 Fernet / Docker</li>
+                    <li>• 95.8% PyTest Coverage</li>
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-teal-400">
+                  <span>Chairman HMIF 25/26</span>
+                  <span className="inline-flex items-center gap-1">
+                    <RotateCw className="w-3 h-3" />
+                    Front
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
