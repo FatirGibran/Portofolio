@@ -286,7 +286,10 @@ function Projects() {
 
       {/* Tier 1: Visual UI/UX Archive Plates */}
       {visualProjects.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <div
+          key={`visual-${activeCategory}`}
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 scroll-reveal-stagger animate-plate-enter"
+        >
           {visualProjects.map((project, idx) => (
             <VisualArchivePlate
               key={project.id}
@@ -303,7 +306,10 @@ function Projects() {
 
       {/* Tier 2: Systems & CLI Archive Index (Honest rows for projects without web UI captures) */}
       {indexProjects.length > 0 && (
-        <div className="pt-8 border-t border-slate-200/80 dark:border-[#1D2330]">
+        <div
+          key={`index-${activeCategory}`}
+          className="pt-8 border-t border-slate-200/80 dark:border-[#1D2330] animate-plate-enter"
+        >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {lang === 'en' ? 'Systems, CLI & Academic Index' : 'Indeks Sistem, CLI & Akademik'}
