@@ -1,212 +1,250 @@
-import React, { useState, memo } from 'react';
+import React, { memo, useState } from 'react';
+import { Code2 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { SKILL_ITEMS } from '../data/skillsData';
 
-const TOOL_TILES = [
+const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+
+const LEFT_TOOLS = [
   {
-    id: 'nextjs',
-    label: 'Next.js 15',
-    short: 'N',
-    sub: 'App Router & SSR',
-    bg: 'bg-[#0F1219] border-slate-700 text-white',
-    tilt: '-rotate-6',
-    offset: 'mt-2',
-    usedIn: 'PostureLens, VibeDoc, FocuSync, HMIF Eval',
+    name: 'Next.js',
+    role: 'App Router & SSR',
+    icon: `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
+    invertDark: true,
   },
   {
-    id: 'react',
-    label: 'React 19',
-    short: 'Re',
-    sub: 'UI Systems',
-    bg: 'bg-[#0F1A24] border-sky-500/40 text-sky-400',
-    tilt: 'rotate-3',
-    offset: '-mt-2',
-    usedIn: 'Portfolio, Perintis, Salin Gaya, Gumam',
+    name: 'React',
+    role: 'UI Architecture',
+    icon: `${DEVICON_BASE}/react/react-original.svg`,
   },
   {
-    id: 'ts',
-    label: 'TypeScript',
-    short: 'TS',
-    sub: 'Strict Typing',
-    bg: 'bg-[#1D4ED8] border-blue-400/50 text-white',
-    tilt: '-rotate-3',
-    offset: 'mt-4',
-    usedIn: 'VibeDoc, FocuSync, PostureLens, Gumam',
+    name: 'TypeScript',
+    role: 'Type-Safe Systems',
+    icon: `${DEVICON_BASE}/typescript/typescript-original.svg`,
   },
   {
-    id: 'python',
-    label: 'Python & FastAPI',
-    short: 'Py',
-    sub: 'AI & Backend',
-    bg: 'bg-[#111E1A] border-emerald-500/40 text-emerald-400',
-    tilt: 'rotate-6',
-    offset: 'mt-0',
-    usedIn: 'VaultSentinel, el_gestur_v2, Perintis, FitTrack',
+    name: 'Tailwind CSS',
+    role: 'Design Tokens',
+    icon: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
   },
   {
-    id: 'go',
-    label: 'Go (Golang)',
-    short: 'Go',
-    sub: 'Concurrency',
-    bg: 'bg-[#0C1C24] border-cyan-500/40 text-cyan-300',
-    tilt: '-rotate-2',
-    offset: 'mt-3',
-    usedIn: 'High-throughput microservices & CLI tooling',
+    name: 'Python',
+    role: 'AI & Automation',
+    icon: `${DEVICON_BASE}/python/python-original.svg`,
   },
   {
-    id: 'mediapipe',
-    label: 'MediaPipe & YOLO',
-    short: 'CV',
-    sub: 'Edge Vision',
-    bg: 'bg-[#1E1428] border-purple-500/40 text-purple-300',
-    tilt: 'rotate-3',
-    offset: '-mt-1',
-    usedIn: 'PostureLens WASM, el_gestur_v2, Foto Kita Blur',
-  },
-  {
-    id: 'docker',
-    label: 'Docker',
-    short: 'Dk',
-    sub: 'Containers',
-    bg: 'bg-[#0E1826] border-blue-500/40 text-blue-300',
-    tilt: '-rotate-3',
-    offset: 'mt-2',
-    usedIn: 'VaultSentinel, LibraryPro deployment',
-  },
-  {
-    id: 'supabase',
-    label: 'Supabase & SQL',
-    short: 'PG',
-    sub: 'Realtime DB',
-    bg: 'bg-[#101C16] border-emerald-500/40 text-emerald-300',
-    tilt: 'rotate-2',
-    offset: 'mt-1',
-    usedIn: 'FocuSync Realtime, HMIF Executive Portal',
-  },
-  {
-    id: 'firebase',
-    label: 'Firebase',
-    short: 'Fb',
-    sub: 'Auth & Hosting',
-    bg: 'bg-[#21170E] border-amber-500/40 text-amber-300',
-    tilt: '-rotate-6',
-    offset: '-mt-2',
-    usedIn: 'Salin Gaya RTDB, Gumam, FitTrack, Portfolio',
-  },
-  {
-    id: 'tailwind',
-    label: 'Tailwind CSS',
-    short: 'Tw',
-    sub: 'Design Tokens',
-    bg: 'bg-[#0D1A22] border-sky-400/40 text-sky-300',
-    tilt: 'rotate-3',
-    offset: 'mt-3',
-    usedIn: 'Design system across all web apps',
+    name: 'FastAPI',
+    role: 'Async APIs',
+    icon: `${DEVICON_BASE}/fastapi/fastapi-original.svg`,
   },
 ];
 
+const RIGHT_TOOLS = [
+  {
+    name: 'Go',
+    role: 'Backend Services',
+    icon: `${DEVICON_BASE}/go/go-original.svg`,
+  },
+  {
+    name: 'Docker',
+    role: 'Containers',
+    icon: `${DEVICON_BASE}/docker/docker-original.svg`,
+  },
+  {
+    name: 'Supabase',
+    role: 'Auth & Realtime',
+    icon: `${DEVICON_BASE}/supabase/supabase-original.svg`,
+  },
+  {
+    name: 'Firebase',
+    role: 'Hosting & Edge',
+    icon: `${DEVICON_BASE}/firebase/firebase-original.svg`,
+  },
+  {
+    name: 'PostgreSQL',
+    role: 'Relational Data',
+    icon: `${DEVICON_BASE}/postgresql/postgresql-original.svg`,
+  },
+  {
+    name: 'GitHub',
+    role: 'CI/CD & Git',
+    icon: `${DEVICON_BASE}/github/github-original.svg`,
+    invertDark: true,
+  },
+];
+
+function ToolLogo({ tool }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span className="w-7 h-7 rounded-md bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-[11px] font-mono font-bold text-teal-300">
+        {tool.name.slice(0, 2).toUpperCase()}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={tool.icon}
+      alt={tool.name}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={`w-7 h-7 object-contain flex-shrink-0 ${tool.invertDark ? 'dark:invert dark:brightness-200' : ''}`}
+    />
+  );
+}
+
+function ToolCard({ tool, align = 'left' }) {
+  return (
+    <div
+      className={`group flex items-center gap-3 px-4 py-3 rounded-xl bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/60 dark:hover:border-teal-400/60 transition-all duration-200 shadow-sm hover:shadow-[0_0_24px_rgba(20,184,166,0.14)] ${
+        align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''
+      }`}
+    >
+      <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-[#050C0A] border border-slate-200 dark:border-[#18332B] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+        <ToolLogo tool={tool} />
+      </div>
+      <div className="min-w-0">
+        <p className="text-sm font-space font-semibold text-slate-900 dark:text-white truncate">
+          {tool.name}
+        </p>
+        <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+          {tool.role}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function Keterampilan() {
   const { t, lang } = usePortfolio();
-  const [activeTool, setActiveTool] = useState(TOOL_TILES[0]);
 
   return (
     <section
       id="keterampilan"
-      className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]"
+      className="relative py-20 sm:py-28 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#18332B]"
     >
-      {/* Dark Tilted Tool Icons Showcase (Inspired by Reel Sec 6) */}
-      <div className="relative rounded-3xl bg-[#0B0E14] text-white p-6 sm:p-10 md:p-12 mb-16 overflow-hidden border border-slate-800 archive-shadow">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-sky-400 block mb-1.5">
-              Tools &amp; Runtime Stack
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-space font-extrabold text-white tracking-tight">
-              {t.skills.title}
-            </h2>
-          </div>
-
-          <div className="text-xs font-mono text-slate-300 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 max-w-sm">
-            <span className="text-sky-400 font-bold">{activeTool.label}</span>
-            <span className="text-slate-400"> — {activeTool.usedIn}</span>
-          </div>
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+        <div>
+          <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400 mb-2">
+            04 / {lang === 'en' ? 'CAPABILITIES' : 'KETERAMPILAN'}
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Tools I <span className="text-teal-600 dark:text-teal-400">frequently use.</span>
+          </h2>
         </div>
-
-        {/* Staggered Tilted Tool Tiles */}
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-5 py-2">
-          {TOOL_TILES.map((tool) => {
-            const isSelected = activeTool.id === tool.id;
-            return (
-              <button
-                key={tool.id}
-                type="button"
-                onMouseEnter={() => setActiveTool(tool)}
-                onFocus={() => setActiveTool(tool)}
-                onClick={() => setActiveTool(tool)}
-                className={`text-left rounded-2xl border p-4 sm:p-5 spring-transition-fast ${tool.bg} ${tool.tilt} ${tool.offset} hover:rotate-0 hover:-translate-y-2 hover:scale-[1.04] active:scale-95 flex flex-col justify-between min-h-[116px] ${
-                  isSelected ? 'ring-2 ring-sky-400/70' : ''
-                }`}
-              >
-                <span className="font-space font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
-                  {tool.short}
-                </span>
-                <div className="mt-4">
-                  <div className="font-space font-bold text-xs sm:text-sm text-white leading-tight">
-                    {tool.label}
-                  </div>
-                  <div className="text-[11px] font-mono text-white/60 mt-0.5">
-                    {tool.sub}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="relative z-10 text-xs font-mono text-slate-400 mt-8 text-center sm:text-left">
-          {lang === 'en'
-            ? 'Hover or tap any tool tile to inspect where it is applied.'
-            : 'Arahkan kursor atau ketuk ikon tool untuk melihat penerapannya di proyek.'}
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md">
+          {t.skills.subtitle}
         </p>
       </div>
 
-      {/* Structured Capability Matrix */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
-        {SKILL_ITEMS.map((group, gIdx) => (
-          <div key={gIdx}>
-            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white pb-3 mb-4 border-b border-slate-200 dark:border-[#1D2330]">
-              {t.skills[group.groupKey]}
-            </h3>
+      {/* Central Tech Stack PCB Circuit Hub */}
+      <div className="relative mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
+          {/* Left Branch Tool Cards */}
+          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10">
+            {LEFT_TOOLS.map((tool) => (
+              <ToolCard key={tool.name} tool={tool} align="right" />
+            ))}
+          </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-[#1D2330]">
-              {group.skills.map((skill, sIdx) => (
-                <div key={sIdx} className="py-3.5 first:pt-0 last:pb-0">
-                  <div className="flex justify-between items-baseline gap-3 mb-1">
-                    <span className="text-sm font-bold font-space text-slate-900 dark:text-white">
-                      {skill.name}
-                    </span>
-                    <span className="text-xs font-mono text-cobalt dark:text-sky-400 flex-shrink-0">
-                      {skill.badge}
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {skill.context}
-                  </p>
-                </div>
+          {/* Center PCB Circuit + Chip Hub */}
+          <div className="lg:col-span-4 relative flex items-center justify-center py-8 lg:py-0 min-h-[220px] lg:min-h-[380px]">
+            {/* Desktop SVG PCB Circuit Traces */}
+            <svg
+              className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none text-teal-500/45 dark:text-teal-400/45"
+              viewBox="0 0 360 380"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {/* Left 6 traces converging to center chip */}
+              {[32, 95, 158, 222, 285, 348].map((y, i) => (
+                <path
+                  key={`l-${i}`}
+                  d={`M 0 ${y} L 92 ${y} L 136 190 L 180 190`}
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="animate-pcb-dash"
+                />
               ))}
+              {/* Right 6 traces diverging from center chip */}
+              {[32, 95, 158, 222, 285, 348].map((y, i) => (
+                <path
+                  key={`r-${i}`}
+                  d={`M 180 190 L 224 190 L 268 ${y} L 360 ${y}`}
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="animate-pcb-dash"
+                />
+              ))}
+            </svg>
+
+            {/* Glowing Central Chip Node */}
+            <div className="relative z-10 flex flex-col items-center justify-center">
+              <div
+                className="absolute -inset-6 rounded-3xl bg-teal-500/20 dark:bg-teal-400/15 blur-2xl pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="relative px-7 py-6 rounded-2xl bg-[#0B1714] border border-teal-400/50 shadow-[0_0_40px_rgba(20,184,166,0.28)] flex flex-col items-center gap-2.5 text-center">
+                <div className="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-center text-teal-300">
+                  <Code2 className="w-6 h-6" aria-hidden="true" />
+                </div>
+                <span className="text-xs font-mono font-bold tracking-[0.22em] text-teal-300 uppercase">
+                  TECH STACK
+                </span>
+                <span className="text-[11px] font-mono text-slate-400">
+                  Production &amp; Edge AI
+                </span>
+              </div>
             </div>
           </div>
-        ))}
+
+          {/* Right Branch Tool Cards */}
+          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10">
+            {RIGHT_TOOLS.map((tool) => (
+              <ToolCard key={tool.name} tool={tool} align="left" />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Structured Capability Matrix */}
+      <div className="pt-12 border-t border-slate-200/70 dark:border-[#18332B]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SKILL_ITEMS.map((group) => (
+            <div
+              key={group.groupKey}
+              className="rounded-2xl p-6 bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B]"
+            >
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400 mb-4">
+                {t.skills[group.groupKey] || group.groupKey}
+              </h3>
+              <ul className="divide-y divide-slate-200/70 dark:divide-[#18332B]">
+                {group.skills.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                  >
+                    <div>
+                      <p className="text-sm font-space font-semibold text-slate-900 dark:text-white">
+                        {skill.name}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {skill.context}
+                      </p>
+                    </div>
+                    <span className="self-start sm:self-center text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 flex-shrink-0">
+                      {skill.badge}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
