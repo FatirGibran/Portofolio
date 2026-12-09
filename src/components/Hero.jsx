@@ -1,182 +1,204 @@
-import React, { useState, useEffect, memo } from 'react';
-import { ArrowRight, Layers } from 'lucide-react';
+import React, { memo } from 'react';
+import { ArrowRight, FolderOpen } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-import HoloDevPass from './HoloDevPass';
-import { STATS_CONFIG } from '../data/statsData';
+import { ALL_PROJECTS } from '../data/projectsData';
 
 function Hero() {
-  const { t, playSound } = usePortfolio();
-  const roles = t.hero.roles;
-  const [heroView, setHeroView] = useState('photo'); // 'photo' | 'badge'
-  const [projectCount, setProjectCount] = useState(0);
-  const [coverageVal, setCoverageVal] = useState('0.0');
+  const { t, lang, playSound, setSelectedProjectForModal } = usePortfolio();
 
-  useEffect(() => {
-    const { projects, coverage } = STATS_CONFIG;
-    const duration = projects.duration || 1400;
-    const startTime = performance.now();
+  const showcaseIds = ['posturelens', 'vaultsentinel', 'vibedoc'];
+  const showcaseProjects = showcaseIds
+    .map((id) => ALL_PROJECTS.find((p) => p.id === id))
+    .filter(Boolean);
 
-    const animateCount = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      setProjectCount(Math.floor(ease * projects.target));
-      setCoverageVal((ease * coverage.target).toFixed(1));
-
-      if (progress < 1) {
-        requestAnimationFrame(animateCount);
-      } else {
-        setProjectCount(projects.target);
-        setCoverageVal(coverage.target.toFixed(1));
-      }
-    };
-
-    const animId = requestAnimationFrame(animateCount);
-    return () => cancelAnimationFrame(animId);
-  }, []);
+  const handleOpenProject = (project) => {
+    playSound('modal');
+    setSelectedProjectForModal(project);
+  };
 
   return (
-    <header id="hero" className="min-h-screen flex flex-col-reverse md:flex-row justify-center items-center gap-12 md:gap-16 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto pt-28 sm:pt-36 pb-16">
-      <div className="flex-1 text-center md:text-left w-full">
-        {/* Engineering Identity & Status Badge */}
-        <div className="inline-flex items-center justify-center md:justify-start gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] text-slate-800 dark:text-slate-200 text-xs font-mono font-medium mb-6 shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-[#0066FF]" />
-          <span>{t.hero.statusBadge}</span>
-        </div>
-        
-        <h1 className="text-4xl sm:text-6xl md:text-6xl lg:text-7xl font-space font-extrabold text-slate-900 dark:text-white leading-[1.06] tracking-tight mb-4">
-          {t.hero.greeting} <br />
-          <span className="text-blue-600 dark:text-sky-400">
-            {t.hero.name}
-          </span>
-        </h1>
-        
-        {/* Editorial Role Typography */}
-        <div className="text-xs sm:text-sm font-mono font-medium tracking-wide text-slate-600 dark:text-slate-300 mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 justify-center md:justify-start">
-          {roles.slice(0, 3).map((role, rIdx) => (
-            <span key={rIdx} className="inline-flex items-center gap-2">
-              {rIdx > 0 && <span className="text-slate-300 dark:text-slate-700">•</span>}
-              <span className="text-slate-800 dark:text-slate-200">{role}</span>
-            </span>
-          ))}
-        </div>
-        
-        <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-xl mx-auto md:mx-0 text-base sm:text-lg font-normal">
-          {t.hero.bio}
-        </p>
-        
-        {/* Action CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start mb-10 w-full sm:w-auto">
-          <a
-            href="#proyek"
-            onClick={() => playSound('tab')}
-            className="inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-cobalt dark:hover:bg-cobalt-hover text-white font-bold py-3.5 px-6 sm:px-8 rounded-xl shadow-md hover:shadow-cobalt-glow transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base group min-h-[48px]"
-          >
-            <Layers className="w-4 h-4 flex-shrink-0 group-hover:scale-110 transition-transform" />
-            <span>{t.hero.ctaDemos}</span>
-          </a>
-          <a
-            href="#kontak"
-            onClick={() => playSound('click')}
-            className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#111624] border border-slate-200 dark:border-[#1E293B] text-slate-800 dark:text-slate-100 font-bold py-3.5 px-6 sm:px-8 rounded-xl shadow-sm hover:border-blue-500 dark:hover:border-blue-500/60 transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base min-h-[48px]"
-          >
-            <span>{t.hero.ctaProjects}</span>
-            <ArrowRight className="w-4 h-4 text-blue-600 dark:text-sky-400 flex-shrink-0" />
-          </a>
-        </div>
-
-        {/* Quick Technical Specs Banner */}
-        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto md:mx-0 pt-6 border-t border-slate-200 dark:border-[#1E293B]">
-          <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <span className="block font-space font-extrabold text-xl sm:text-2xl text-blue-600 dark:text-sky-400">{projectCount}</span>
-            <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statProjects}</span>
-          </div>
-          <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <span className="block font-space font-extrabold text-xl sm:text-2xl text-amber-600 dark:text-amber-400">12</span>
-            <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statDemos}</span>
-          </div>
-          <div className="bg-white dark:bg-[#111624] p-3 rounded-xl border border-slate-200/80 dark:border-[#1E293B] text-center transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <span className="block font-space font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400">{coverageVal}%</span>
-            <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.hero.statCoverage}</span>
-          </div>
-        </div>
+    <header
+      id="hero"
+      className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto"
+    >
+      {/* Subtle Oversized Editorial Backdrop Typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-6 sm:top-10 flex justify-center overflow-hidden -z-10"
+      >
+        <span className="font-space font-extrabold tracking-tighter text-[15vw] sm:text-[130px] lg:text-[175px] leading-none text-slate-900/[0.035] dark:text-white/[0.03] whitespace-nowrap">
+          Visual Archive
+        </span>
       </div>
-      
-      {/* Profile Area: Interactive Toggle between Photo and 3D Holographic Developer Pass */}
-      <div className="flex-1 flex flex-col justify-center items-center w-full">
-        {/* Interactive View Switcher Pill */}
-        <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#111624] rounded-full border border-slate-200 dark:border-[#1E293B] mb-5 shadow-sm">
-          <button
-            onClick={() => {
-              playSound('click');
-              setHeroView('photo');
-            }}
-            className={`px-4 py-1.5 rounded-full text-xs font-space font-bold transition-all ${
-              heroView === 'photo'
-                ? 'bg-white dark:bg-[#161D2E] text-slate-900 dark:text-white shadow-sm border border-slate-200/50 dark:border-slate-700/50'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            Foto Profil
-          </button>
-          <button
-            onClick={() => {
-              playSound('tab');
-              setHeroView('badge');
-            }}
-            className={`px-4 py-1.5 rounded-full text-xs font-space font-bold transition-all flex items-center gap-1.5 ${
-              heroView === 'badge'
-                ? 'bg-blue-600 dark:bg-cobalt text-white shadow-sm'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <span>Dev Pass 3D</span>
-          </button>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* Left: Editorial Introduction */}
+        <div className="lg:col-span-6 text-left">
+          {/* Compact Identity Row */}
+          <div className="flex items-center gap-3.5 mb-7">
+            <picture>
+              <source srcSet="Image/fotomuka.webp" type="image/webp" />
+              <img
+                src="Image/fotomuka.jpg"
+                alt="Fatir Gibran"
+                width="56"
+                height="56"
+                loading="eager"
+                decoding="async"
+                className="w-14 h-14 rounded-2xl object-cover object-top border border-slate-200 dark:border-[#1D2330] shadow-sm"
+                onError={(e) => {
+                  e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&q=80';
+                }}
+              />
+            </picture>
+            <div>
+              <div className="font-space font-bold text-base text-slate-900 dark:text-white leading-tight">
+                Fatir Gibran
+              </div>
+              <div className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                {t.hero.statusBadge}
+              </div>
+            </div>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-space font-extrabold text-slate-900 dark:text-white leading-[1.08] tracking-tight mb-5">
+            {lang === 'en' ? (
+              <>
+                Software, Edge AI &amp;{' '}
+                <span className="text-cobalt dark:text-sky-400">Systems Archive.</span>
+              </>
+            ) : (
+              <>
+                Arsip Rekayasa Web,{' '}
+                <span className="text-cobalt dark:text-sky-400">Edge AI &amp; Sistem.</span>
+              </>
+            )}
+          </h1>
+
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-xl">
+            {t.hero.bio}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#proyek"
+              onClick={() => playSound('tab')}
+              className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 font-space font-semibold py-3 px-6 rounded-xl text-sm spring-transition-fast active:scale-95 min-h-[46px]"
+            >
+              <span>{lang === 'en' ? 'Browse Archive' : 'Jelajahi Arsip'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="#kontak"
+              onClick={() => playSound('click')}
+              className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#11141B] border border-slate-200 dark:border-[#1D2330] hover:border-slate-300 dark:hover:border-slate-700 text-slate-800 dark:text-slate-200 font-space font-semibold py-3 px-6 rounded-xl text-sm spring-transition-fast active:scale-95 min-h-[46px]"
+            >
+              <span>{t.hero.ctaProjects}</span>
+            </a>
+          </div>
         </div>
 
-        {heroView === 'badge' ? (
-          <div className="animate-fade-in">
-            <HoloDevPass />
-          </div>
-        ) : (
-          <div className="relative flex flex-col items-center">
-            <div
-              onClick={() => {
-                playSound('tab');
-                setHeroView('badge');
-              }}
-              title="Klik untuk membuka 3D Developer Pass"
-              className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 p-2.5 rounded-3xl bg-white dark:bg-[#111624] border-2 border-slate-200/80 dark:border-[#1E293B] shadow-xl group cursor-pointer transition-all duration-300 hover:border-blue-500/50"
-            >
-              <picture>
-                <source srcSet="Image/fotomuka.webp" type="image/webp" />
-                <img
-                  src="Image/fotomuka.jpg"
-                  alt="Foto Profil Fatir Gibran"
-                  width="320"
-                  height="320"
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full aspect-square object-cover object-top rounded-2xl shadow-inner group-hover:scale-[0.98] transition-transform duration-500"
-                  style={{ objectPosition: 'center top' }}
-                  onError={(e) => {
-                    e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=800&q=80';
-                  }}
-                />
-              </picture>
-            </div>
+        {/* Right: Interactive Visual Archive Cluster */}
+        <div className="lg:col-span-6 relative">
+          <div className="relative mx-auto max-w-lg sm:max-w-xl pt-2 pb-8">
+            <div className="grid grid-cols-2 gap-4 items-start">
+              {/* Plate 1: PostureLens (Left, slightly rotated) */}
+              {showcaseProjects[0] && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenProject(showcaseProjects[0])}
+                  className="text-left bg-white dark:bg-[#11141B] p-2 rounded-2xl border border-slate-200/90 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast -rotate-2 hover:rotate-0 hover:-translate-y-1.5 hover:z-20 active:scale-[0.98] group"
+                >
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#090B10]">
+                    <img
+                      src={showcaseProjects[0].image}
+                      alt={showcaseProjects[0].title}
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="px-2 pt-2.5 pb-1 flex items-center justify-between gap-2">
+                    <span className="font-space font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:text-cobalt dark:group-hover:text-sky-400 transition-colors">
+                      {showcaseProjects[0].title}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-400">Edge AI</span>
+                  </div>
+                </button>
+              )}
 
-            <button
-              onClick={() => {
-                playSound('tab');
-                setHeroView('badge');
-              }}
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer group"
-            >
-              <span>Buka Dev Pass 3D Interaktif &rarr;</span>
-            </button>
+              {/* Plate 2: VaultSentinel (Right, offset down & slightly rotated) */}
+              {showcaseProjects[1] && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenProject(showcaseProjects[1])}
+                  className="text-left bg-white dark:bg-[#11141B] p-2 rounded-2xl border border-slate-200/90 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast mt-6 rotate-2 hover:rotate-0 hover:-translate-y-1.5 hover:z-20 active:scale-[0.98] group"
+                >
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#090B10]">
+                    <img
+                      src={showcaseProjects[1].image}
+                      alt={showcaseProjects[1].title}
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="px-2 pt-2.5 pb-1 flex items-center justify-between gap-2">
+                    <span className="font-space font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:text-cobalt dark:group-hover:text-sky-400 transition-colors">
+                      {showcaseProjects[1].title}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-400">Security</span>
+                  </div>
+                </button>
+              )}
+
+              {/* Plate 3: VibeDoc (Bottom Left) */}
+              {showcaseProjects[2] && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenProject(showcaseProjects[2])}
+                  className="text-left bg-white dark:bg-[#11141B] p-2 rounded-2xl border border-slate-200/90 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast -mt-2 rotate-1 hover:rotate-0 hover:-translate-y-1.5 hover:z-20 active:scale-[0.98] group"
+                >
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#090B10]">
+                    <img
+                      src={showcaseProjects[2].image}
+                      alt={showcaseProjects[2].title}
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="px-2 pt-2.5 pb-1 flex items-center justify-between gap-2">
+                    <span className="font-space font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:text-cobalt dark:group-hover:text-sky-400 transition-colors">
+                      {showcaseProjects[2].title}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-400">Spec AI</span>
+                  </div>
+                </button>
+              )}
+
+              {/* Archive Folder Node (Inspired by the Blue Folder motif) */}
+              <a
+                href="#proyek"
+                onClick={() => playSound('tab')}
+                className="mt-4 bg-gradient-to-br from-[#2575FC] to-[#0052CC] text-white p-5 rounded-2xl archive-shadow hover:archive-shadow-hover spring-transition-fast hover:-translate-y-1.5 active:scale-[0.98] flex flex-col justify-between min-h-[140px] group"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                    <FolderOpen className="w-5 h-5 text-white" />
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-white/75 group-hover:translate-x-1 transition-transform" />
+                </div>
+                <div>
+                  <div className="font-space font-bold text-base leading-snug">
+                    {lang === 'en' ? '20 Works' : '20 Proyek'}
+                  </div>
+                  <div className="text-xs font-mono text-white/80 mt-0.5">
+                    {lang === 'en' ? '12 UI/UX Captures' : '12 Tangkapan UI/UX'}
+                  </div>
+                </div>
+              </a>
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );
