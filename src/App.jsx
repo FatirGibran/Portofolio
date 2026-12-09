@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import DirectPortfolio from './components/DirectPortfolio';
+import IntroSplash from './components/IntroSplash';
 import { PortfolioProvider } from './context/PortfolioContext';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
@@ -27,6 +28,7 @@ function PortfolioApp() {
         Lewati ke Konten Utama
       </a>
 
+      <IntroSplash />
       <Navbar />
       <DirectPortfolio />
 
