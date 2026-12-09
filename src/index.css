@@ -20,13 +20,9 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0066FF;
+    outline: 2px solid #2DD4BF;
     outline-offset: 3px;
     border-radius: 6px;
-  }
-
-  .dark :focus-visible {
-    outline-color: #38bdf8;
   }
 }
 
@@ -39,12 +35,26 @@
     transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .text-hollow {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.35);
+  }
+
+  .dark .text-hollow {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+  }
+
+  .emerald-ambient {
+    background: radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.14) 0%, rgba(5, 12, 10, 0) 60%);
+  }
+
   .archive-shadow {
-    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.28), 0 2px 8px -1px rgba(20, 184, 166, 0.08);
   }
 
   .archive-shadow-hover {
-    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.42), 0 4px 16px -2px rgba(45, 212, 191, 0.18);
   }
 
   .scroll-reveal {
@@ -94,14 +104,6 @@
   }
 }
 
-.animate-modal-spring {
-  animation: modal-spring 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-backdrop-fade {
-  animation: backdrop-fade 0.22s ease-out forwards;
-}
-
 @keyframes plate-enter {
   0% {
     opacity: 0;
@@ -113,8 +115,54 @@
   }
 }
 
+@keyframes lanyard-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes pcb-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes splash-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tw-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tw-rotate, 0deg));
+  }
+}
+
+.animate-modal-spring {
+  animation: modal-spring 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-fade {
+  animation: backdrop-fade 0.22s ease-out forwards;
+}
+
 .animate-plate-enter {
   animation: plate-enter 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lanyard-sway {
+  transform-origin: top center;
+  animation: lanyard-sway 5.5s ease-in-out infinite;
+}
+
+.animate-pcb-dash {
+  stroke-dasharray: 6 6;
+  animation: pcb-dash 1.8s linear infinite;
+}
+
+.animate-splash-float {
+  animation: splash-float 3.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
