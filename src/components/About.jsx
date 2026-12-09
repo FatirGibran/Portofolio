@@ -1,152 +1,226 @@
 import React, { memo } from 'react';
-import { Cpu, Shield, Terminal, Layers } from 'lucide-react';
+import { GraduationCap, MapPin, ShieldCheck, Terminal } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { CAREER_TIMELINE_DATA } from '../data/timelineData';
 
 function About() {
   const { t, lang } = usePortfolio();
 
-  const focusCards = [
+  const quickFacts = [
     {
-      title: t.about.pillarAI,
-      desc: lang === 'en' ? 'On-device MediaPipe & YOLOv8 inference' : 'Inferensi MediaPipe & YOLOv8 lokal',
-      icon: <Cpu className="w-6 h-6 text-slate-950" />,
-      orbClass: 'from-sky-400 to-blue-600',
-      tilt: '-rotate-3',
+      icon: Terminal,
+      label: lang === 'en' ? 'Focus' : 'Fokus',
+      value: 'Full-Stack, Edge AI & Security',
     },
     {
-      title: t.about.pillarFull,
-      desc: lang === 'en' ? 'Next.js 15, React 19 & TypeScript' : 'Next.js 15, React 19 & TypeScript',
-      icon: <Terminal className="w-6 h-6 text-slate-950" />,
-      orbClass: 'from-emerald-300 to-teal-500',
-      tilt: 'rotate-2',
+      icon: GraduationCap,
+      label: lang === 'en' ? 'Degree' : 'Pendidikan',
+      value: 'S1 Teknik Informatika',
     },
     {
-      title: t.about.pillarSec,
-      desc: lang === 'en' ? 'AES-128 Fernet, PBKDF2 & SHA-256' : 'AES-128 Fernet, PBKDF2 & SHA-256',
-      icon: <Shield className="w-6 h-6 text-slate-950" />,
-      orbClass: 'from-violet-400 to-indigo-600',
-      tilt: '-rotate-2',
+      icon: MapPin,
+      label: lang === 'en' ? 'Campus' : 'Institusi',
+      value: 'Telkom University Purwokerto',
     },
     {
-      title: t.about.pillarSys,
-      desc: lang === 'en' ? 'Go, FastAPI, Docker & PostgreSQL' : 'Go, FastAPI, Docker & PostgreSQL',
-      icon: <Layers className="w-6 h-6 text-slate-950" />,
-      orbClass: 'from-amber-300 to-orange-500',
-      tilt: 'rotate-3',
+      icon: ShieldCheck,
+      label: lang === 'en' ? 'Standard' : 'Standar',
+      value: 'Clean Architecture & 95.8% Coverage',
     },
   ];
 
-  const profileRows = [
-    { label: t.about.statName, val: 'Fatir Gibran' },
-    { label: t.about.statRole, val: 'Software & Edge AI Engineer' },
-    { label: t.about.statEdu, val: 'S1 Teknik Informatika' },
-    { label: t.about.statLoc, val: 'Telkom University Purwokerto' },
-    { label: t.about.statMethod, val: 'Clean Arch & 95.8% Test Coverage' },
-    { label: t.about.statStatus, val: t.about.badgeStatus },
-  ];
+  // Stepped vertical offsets on desktop to mirror the diagonal milestone staircase
+  const stepOffsets = ['lg:mt-0', 'lg:mt-10', 'lg:mt-20'];
 
   return (
     <section
       id="tentang"
-      className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]"
+      className="relative py-20 sm:py-28 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#18332B]"
     >
-      {/* Editorial Statement + 4 Staggered Focus Cards (Inspired by Reel Sec 3 & 4) */}
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cobalt dark:text-sky-400 block mb-2">
-          {t.about.badgeIdentity}
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-          {lang === 'en' ? 'What I Build & Focus On' : 'Fokus Rekayasa & Solusi'}
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-          {t.about.subtitle}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20 scroll-reveal-stagger">
-        {focusCards.map((card, idx) => (
-          <div
-            key={idx}
-            className={`scroll-reveal bg-[#11141B] text-white rounded-3xl p-5 sm:p-6 border border-slate-800 archive-shadow hover:archive-shadow-hover spring-transition-fast ${card.tilt} hover:rotate-0 hover:-translate-y-2 flex flex-col justify-between min-h-[210px] sm:min-h-[240px] group`}
-          >
-            <div className="flex justify-center pt-3 pb-4">
-              <div
-                className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br ${card.orbClass} flex items-center justify-center shadow-lg group-hover:scale-105 spring-transition-fast`}
-              >
-                {card.icon}
-              </div>
-            </div>
-            <div>
-              <h3 className="font-space font-bold text-sm sm:text-base text-white mb-1">
-                {card.title}
-              </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                {card.desc}
-              </p>
-            </div>
+      {/* Top 2-Column Intro: Narrative + Circular Emerald Spotlight Portrait */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center mb-24">
+        <div className="lg:col-span-7 space-y-6">
+          <div className="space-y-3">
+            <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">
+              01 / PORTOFOLIO
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold tracking-tight text-slate-900 dark:text-white">
+              {lang === 'en' ? (
+                <>
+                  About <span className="text-teal-600 dark:text-teal-400">Me</span>
+                </>
+              ) : (
+                <>
+                  Tentang <span className="text-teal-600 dark:text-teal-400">Saya</span>
+                </>
+              )}
+            </h2>
           </div>
-        ))}
-      </div>
 
-      {/* Editorial 2-Column Profile (Hairline List + Narrative) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start pt-10 border-t border-slate-200/70 dark:border-[#1D2330]">
-        <div className="md:col-span-5">
-          <dl className="divide-y divide-slate-200/80 dark:divide-[#1D2330] border-y border-slate-200/80 dark:border-[#1D2330]">
-            {profileRows.map((row, idx) => (
-              <div key={idx} className="py-3.5 flex items-baseline justify-between gap-4">
-                <dt className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 flex-shrink-0">
-                  {row.label}
-                </dt>
-                <dd className="text-sm font-medium text-slate-900 dark:text-slate-100 text-right">
-                  {row.val}
-                </dd>
-              </div>
-            ))}
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            {t.about.subtitle}
+          </p>
+
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            {lang === 'en'
+              ? 'I build web systems, local-first computer vision tools, and desktop security utilities with an emphasis on deterministic behavior, clean architecture, and measurable reliability.'
+              : 'Saya merancang aplikasi web modern, sistem Computer Vision lokal yang menjaga privasi, serta utilitas keamanan desktop dengan fokus pada arsitektur bersih dan keandalan terukur.'}
+          </p>
+
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            {quickFacts.map((fact, idx) => {
+              const Icon = fact.icon;
+              return (
+                <div
+                  key={idx}
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-white/70 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B]"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center flex-shrink-0 text-teal-600 dark:text-teal-400">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                      {fact.value}
+                    </dd>
+                  </div>
+                </div>
+              );
+            })}
           </dl>
         </div>
 
-        <div className="md:col-span-7 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-          <p dangerouslySetInnerHTML={{ __html: t.about.p1 }} />
-          <p dangerouslySetInnerHTML={{ __html: t.about.p2 }} />
-          <p dangerouslySetInnerHTML={{ __html: t.about.p3 }} />
+        {/* Right: Glowing Emerald-Teal Radar Spotlight Portrait */}
+        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+            {/* Ambient Emerald Glow */}
+            <div
+              className="absolute inset-0 rounded-full bg-teal-500/20 dark:bg-teal-400/15 blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+            {/* Outer Radar Ring */}
+            <div
+              className="absolute inset-2 rounded-full border border-teal-500/20 dark:border-teal-400/20"
+              aria-hidden="true"
+            />
+            {/* Inner Dashed Orbital Ring */}
+            <div
+              className="absolute inset-5 rounded-full border border-dashed border-teal-500/35 dark:border-teal-400/30"
+              aria-hidden="true"
+            />
+            {/* Portrait Frame */}
+            <div className="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-br from-teal-400/80 via-emerald-500/40 to-teal-900/60 shadow-[0_0_50px_rgba(20,184,166,0.28)]">
+              <div className="w-full h-full rounded-full overflow-hidden bg-[#050C0A] relative">
+                <picture>
+                  <source srcSet="Image/fotomuka.webp" type="image/webp" />
+                  <img
+                    src="Image/fotomuka.jpg"
+                    alt="Fatir Gibran"
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top scale-105 contrast-105"
+                  />
+                </picture>
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#050C0A]/60 via-transparent to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+
+            {/* Subtle Status Pill */}
+            <div className="absolute -bottom-2 px-3.5 py-1.5 rounded-full bg-[#0B1714] border border-[#18332B] shadow-lg flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" aria-hidden="true" />
+              <span className="text-[11px] font-mono text-slate-200 tracking-wide">
+                {t.about.badgeStatus}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Clean Typographic Timeline */}
-      <div className="mt-16 pt-12 border-t border-slate-200/70 dark:border-[#1D2330]">
-        <div className="mb-8 flex items-baseline justify-between flex-wrap gap-2">
-          <h3 className="text-xl sm:text-2xl font-space font-bold text-slate-900 dark:text-white">
-            {lang === 'en' ? 'Engineering Timeline (2023 – 2026)' : 'Linimasa Rekayasa (2023 – 2026)'}
-          </h3>
-          <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-            {lang === 'en' ? 'Academic & Independent Milestones' : 'Tonggak Akademik & Riset'}
-          </span>
+      {/* Bottom: Stepped Diagonal Education Journey */}
+      <div className="pt-14 border-t border-slate-200/70 dark:border-[#18332B]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400 mb-2">
+              02 / {lang === 'en' ? 'TIMELINE' : 'PERJALANAN'}
+            </span>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight">
+              {lang === 'en' ? (
+                <>
+                  Education <span className="text-teal-600 dark:text-teal-400">Journey</span>
+                </>
+              ) : (
+                <>
+                  Perjalanan <span className="text-teal-600 dark:text-teal-400">Pendidikan</span>
+                </>
+              )}
+            </h3>
+          </div>
+          <p className="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">
+            2023 — {lang === 'en' ? 'Present' : 'Sekarang'} · Telkom University Purwokerto
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
           {CAREER_TIMELINE_DATA.map((item, idx) => (
-            <div
-              key={idx}
-              className="pt-5 border-t-2 border-slate-200 dark:border-[#1D2330] hover:border-cobalt dark:hover:border-sky-400 transition-colors"
-            >
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs font-mono font-bold text-cobalt dark:text-sky-400">
-                  {item.year}
-                </span>
-                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                  {item.phase}
-                </span>
-              </div>
-              <h4 className="font-space font-bold text-base text-slate-900 dark:text-white mb-2">
-                {item.title}
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
-                {item.desc}
-              </p>
-              <div className="text-xs font-mono text-slate-500 dark:text-slate-500">
-                {item.tags.slice(0, 4).join('  •  ')}
-              </div>
+            <div key={idx} className={`relative ${stepOffsets[idx] || ''}`}>
+              {/* Curved SVG Connector Arrow to Next Card (Desktop only) */}
+              {idx < CAREER_TIMELINE_DATA.length - 1 && (
+                <svg
+                  className="hidden lg:block absolute -right-8 top-10 w-8 h-16 text-teal-400/70 pointer-events-none z-10 overflow-visible"
+                  viewBox="0 0 40 64"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 2 10 C 20 10, 22 44, 38 48"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    className="animate-pcb-dash"
+                  />
+                  <path
+                    d="M 32 43 L 38 48 L 32 53"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+
+              <article className="group relative rounded-2xl p-6 bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/50 dark:hover:border-teal-400/50 transition-all duration-300 shadow-sm hover:shadow-[0_12px_36px_rgba(20,184,166,0.12)]">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">
+                    {item.year}
+                  </span>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {item.phase}
+                  </span>
+                </div>
+
+                <h4 className="text-lg font-space font-bold text-slate-900 dark:text-white mb-2.5 group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors">
+                  {item.title}
+                </h4>
+
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  {item.desc}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/70 dark:border-[#18332B]">
+                  {item.tags.map((tag, tagIdx) => (
+                    <span
+                      key={tagIdx}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#050C0A] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#18332B]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
             </div>
           ))}
         </div>
