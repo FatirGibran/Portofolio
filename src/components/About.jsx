@@ -1,9 +1,41 @@
 import React, { memo } from 'react';
+import { Cpu, Shield, Terminal, Layers } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { CAREER_TIMELINE_DATA } from '../data/timelineData';
 
 function About() {
   const { t, lang } = usePortfolio();
+
+  const focusCards = [
+    {
+      title: t.about.pillarAI,
+      desc: lang === 'en' ? 'On-device MediaPipe & YOLOv8 inference' : 'Inferensi MediaPipe & YOLOv8 lokal',
+      icon: <Cpu className="w-6 h-6 text-slate-950" />,
+      orbClass: 'from-sky-400 to-blue-600',
+      tilt: '-rotate-3',
+    },
+    {
+      title: t.about.pillarFull,
+      desc: lang === 'en' ? 'Next.js 15, React 19 & TypeScript' : 'Next.js 15, React 19 & TypeScript',
+      icon: <Terminal className="w-6 h-6 text-slate-950" />,
+      orbClass: 'from-emerald-300 to-teal-500',
+      tilt: 'rotate-2',
+    },
+    {
+      title: t.about.pillarSec,
+      desc: lang === 'en' ? 'AES-128 Fernet, PBKDF2 & SHA-256' : 'AES-128 Fernet, PBKDF2 & SHA-256',
+      icon: <Shield className="w-6 h-6 text-slate-950" />,
+      orbClass: 'from-violet-400 to-indigo-600',
+      tilt: '-rotate-2',
+    },
+    {
+      title: t.about.pillarSys,
+      desc: lang === 'en' ? 'Go, FastAPI, Docker & PostgreSQL' : 'Go, FastAPI, Docker & PostgreSQL',
+      icon: <Layers className="w-6 h-6 text-slate-950" />,
+      orbClass: 'from-amber-300 to-orange-500',
+      tilt: 'rotate-3',
+    },
+  ];
 
   const profileRows = [
     { label: t.about.statName, val: 'Fatir Gibran' },
@@ -19,20 +51,46 @@ function About() {
       id="tentang"
       className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]"
     >
-      <div className="mb-12">
-        <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cobalt dark:text-sky-400 block mb-1.5">
+      {/* Editorial Statement + 4 Staggered Focus Cards (Inspired by Reel Sec 3 & 4) */}
+      <div className="text-center max-w-3xl mx-auto mb-14">
+        <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cobalt dark:text-sky-400 block mb-2">
           {t.about.badgeIdentity}
         </span>
-        <h2 className="text-3xl sm:text-4xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight">
-          {t.about.title}
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+          {lang === 'en' ? 'What I Build & Focus On' : 'Fokus Rekayasa & Solusi'}
         </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
           {t.about.subtitle}
         </p>
       </div>
 
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20 scroll-reveal-stagger">
+        {focusCards.map((card, idx) => (
+          <div
+            key={idx}
+            className={`scroll-reveal bg-[#11141B] text-white rounded-3xl p-5 sm:p-6 border border-slate-800 archive-shadow hover:archive-shadow-hover spring-transition-fast ${card.tilt} hover:rotate-0 hover:-translate-y-2 flex flex-col justify-between min-h-[210px] sm:min-h-[240px] group`}
+          >
+            <div className="flex justify-center pt-3 pb-4">
+              <div
+                className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br ${card.orbClass} flex items-center justify-center shadow-lg group-hover:scale-105 spring-transition-fast`}
+              >
+                {card.icon}
+              </div>
+            </div>
+            <div>
+              <h3 className="font-space font-bold text-sm sm:text-base text-white mb-1">
+                {card.title}
+              </h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                {card.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {/* Editorial 2-Column Profile (Hairline List + Narrative) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start pt-10 border-t border-slate-200/70 dark:border-[#1D2330]">
         <div className="md:col-span-5">
           <dl className="divide-y divide-slate-200/80 dark:divide-[#1D2330] border-y border-slate-200/80 dark:border-[#1D2330]">
             {profileRows.map((row, idx) => (
