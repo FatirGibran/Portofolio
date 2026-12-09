@@ -8,17 +8,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Clean Visual Archive Palette
-        'canvas-light': '#FAFAFA',
-        'canvas-dark': '#090B10',
+        // Deep Emerald-Obsidian & Mint Palette (Inspired by daffa/dappa00 showcase)
+        'canvas-light': '#F4F7F6',
+        'canvas-dark': '#050C0A',
         'surface-light': '#FFFFFF',
-        'surface-dark': '#11141B',
-        'surface-elevated-dark': '#161B26',
-        'border-subtle-light': '#EAECEF',
-        'border-subtle-dark': '#1D2330',
-        'cobalt': '#0066FF',
-        'cobalt-hover': '#0052CC',
-        'cobalt-glow': 'rgba(0, 102, 255, 0.18)',
+        'surface-dark': '#0B1714',
+        'surface-elevated-dark': '#10221D',
+        'border-subtle-light': '#DCE5E2',
+        'border-subtle-dark': '#18332B',
+        'cobalt': '#14B8A6',
+        'cobalt-hover': '#0D9488',
+        'cobalt-glow': 'rgba(45, 212, 191, 0.22)',
+        'mint': '#2DD4BF',
 
         // Compat aliases used across components
         'pastel-bg': '#F8F9FB',
