@@ -1,19 +1,15 @@
 import React, { Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
-import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
+import DirectPortfolio from './components/DirectPortfolio';
+import { PortfolioProvider } from './context/PortfolioContext';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
-const SpatialStage3D = lazy(() => import('./components/SpatialStage3D'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const BackToTop = lazy(() => import('./components/BackToTop'));
 
-const TheBuildersOdyssey = lazy(() => import('./components/TheBuildersOdyssey'));
-const DirectPortfolio = lazy(() => import('./components/DirectPortfolio'));
-
 function PortfolioApp() {
-  const { experienceMode } = usePortfolio();
-  useScrollReveal(experienceMode);
+  useScrollReveal('direct');
 
   const triggerGlobalEffect = (effect, addLog) => {
     if (addLog) {
@@ -31,30 +27,8 @@ function PortfolioApp() {
         Lewati ke Konten Utama
       </a>
 
-      {/* 3D WebGL Spatial Background */}
-      {experienceMode === 'direct' && (
-        <Suspense fallback={null}>
-          <SpatialStage3D />
-        </Suspense>
-      )}
-
-      <div className="relative z-10">
-        <Navbar />
-
-        <Suspense
-          fallback={
-            <div className="min-h-screen flex items-center justify-center bg-canvas-light dark:bg-canvas-dark text-slate-500 dark:text-slate-400 font-mono text-xs">
-              Memuat portofolio...
-            </div>
-          }
-        >
-          {experienceMode === 'odyssey' ? (
-            <TheBuildersOdyssey triggerGlobalEffect={triggerGlobalEffect} />
-          ) : (
-            <DirectPortfolio />
-          )}
-        </Suspense>
-      </div>
+      <Navbar />
+      <DirectPortfolio />
 
       <Suspense fallback={null}>
         <CommandPalette triggerGlobalEffect={triggerGlobalEffect} />
