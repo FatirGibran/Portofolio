@@ -98,7 +98,7 @@ function ToolLogo({ tool }) {
 function ToolCard({ tool, align = 'left' }) {
   return (
     <div
-      className={`group flex items-center gap-3 px-4 py-3 rounded-xl bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/60 dark:hover:border-teal-400/60 transition-all duration-200 shadow-sm hover:shadow-[0_0_24px_rgba(20,184,166,0.14)] ${
+      className={`scroll-reveal group flex items-center gap-3 px-4 py-3 rounded-xl bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/60 dark:hover:border-teal-400/60 transition-all duration-200 shadow-sm hover:shadow-[0_0_24px_rgba(20,184,166,0.14)] ${
         align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''
       }`}
     >
@@ -126,7 +126,7 @@ function Keterampilan() {
       className="relative py-20 sm:py-28 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#18332B]"
     >
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 scroll-reveal">
         <div>
           <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400 mb-2">
             04 / {lang === 'en' ? 'CAPABILITIES' : 'KETERAMPILAN'}
@@ -144,7 +144,7 @@ function Keterampilan() {
       <div className="relative mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
           {/* Left Branch Tool Cards */}
-          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10">
+          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10 scroll-reveal-stagger">
             {LEFT_TOOLS.map((tool) => (
               <ToolCard key={tool.name} tool={tool} align="right" />
             ))}
@@ -203,7 +203,7 @@ function Keterampilan() {
           </div>
 
           {/* Right Branch Tool Cards */}
-          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10">
+          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10 scroll-reveal-stagger">
             {RIGHT_TOOLS.map((tool) => (
               <ToolCard key={tool.name} tool={tool} align="left" />
             ))}
@@ -213,11 +213,11 @@ function Keterampilan() {
 
       {/* Structured Capability Matrix */}
       <div className="pt-12 border-t border-slate-200/70 dark:border-[#18332B]">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-reveal-stagger">
           {SKILL_ITEMS.map((group) => (
             <div
               key={group.groupKey}
-              className="rounded-2xl p-6 bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B]"
+              className="scroll-reveal rounded-2xl p-6 bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B]"
             >
               <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400 mb-4">
                 {t.skills[group.groupKey] || group.groupKey}

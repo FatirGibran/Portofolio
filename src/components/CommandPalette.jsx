@@ -337,7 +337,7 @@ function CommandPalette({ triggerGlobalEffect }) {
         newHistory.push(
           { type: 'output', text: 'Email     : fatirgibrann@gmail.com' },
           { type: 'output', text: 'LinkedIn  : linkedin.com/in/FatirGibran' },
-          { type: 'output', text: 'GitHub    : github.com/Fatirrr08' },
+          { type: 'output', text: 'GitHub    : github.com/FatirGibran' },
           { type: 'output', text: 'Instagram : @spicytir' }
         );
         break;

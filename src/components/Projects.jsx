@@ -32,7 +32,7 @@ const VisualArchivePlate = memo(({ project, onOpenCaseStudy, btnInspect, btnVisi
   const highlights = (lang === 'en' && project.highlightsEn) ? project.highlightsEn : project.highlights;
 
   return (
-    <article className="bg-white dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/40 dark:hover:border-teal-400/40 rounded-2xl overflow-hidden flex flex-col justify-between archive-shadow hover:archive-shadow-hover spring-transition-fast hover:-translate-y-1 active:scale-[0.99] group">
+    <article className="scroll-reveal bg-white dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/40 dark:hover:border-teal-400/40 rounded-2xl overflow-hidden flex flex-col justify-between archive-shadow hover:archive-shadow-hover spring-transition-fast hover:-translate-y-1 active:scale-[0.99] group">
       <div>
         {/* Crisp UI/UX Capture Plate */}
         <div
@@ -276,7 +276,7 @@ function Projects() {
             <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center py-4">
               <div className="relative w-24 h-20 rounded-2xl bg-gradient-to-b from-teal-400 to-emerald-600 shadow-[0_12px_30px_rgba(20,184,166,0.28)] flex flex-col items-center justify-center text-[#050C0A] spring-transition-fast hover:scale-105">
                 <div className="absolute -top-2 left-2.5 w-9 h-3 rounded-t-lg bg-teal-400" />
-                <span className="font-space font-extrabold text-xl leading-none">20</span>
+                <span className="font-space font-extrabold text-xl leading-none">{ALL_PROJECTS.length}</span>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#050C0A]/80 mt-0.5">Works</span>
               </div>
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-3 text-center">

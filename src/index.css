@@ -59,21 +59,27 @@
 
   .scroll-reveal {
     opacity: 0;
-    transform: translateY(16px) scale(0.985);
-    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
+    transform: translateY(28px) scale(0.975);
+    filter: blur(4px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform, filter;
   }
 
   .scroll-reveal.is-visible {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 
-  .scroll-reveal-stagger > *:nth-child(2) { transition-delay: 60ms; }
-  .scroll-reveal-stagger > *:nth-child(3) { transition-delay: 120ms; }
-  .scroll-reveal-stagger > *:nth-child(4) { transition-delay: 180ms; }
-  .scroll-reveal-stagger > *:nth-child(5) { transition-delay: 240ms; }
-  .scroll-reveal-stagger > *:nth-child(6) { transition-delay: 300ms; }
+  .scroll-reveal-stagger > *:nth-child(2) { transition-delay: 70ms; }
+  .scroll-reveal-stagger > *:nth-child(3) { transition-delay: 140ms; }
+  .scroll-reveal-stagger > *:nth-child(4) { transition-delay: 210ms; }
+  .scroll-reveal-stagger > *:nth-child(5) { transition-delay: 280ms; }
+  .scroll-reveal-stagger > *:nth-child(6) { transition-delay: 350ms; }
+  .scroll-reveal-stagger > *:nth-child(7) { transition-delay: 420ms; }
+  .scroll-reveal-stagger > *:nth-child(8) { transition-delay: 490ms; }
 
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -161,6 +167,24 @@
   animation: pcb-dash 1.8s linear infinite;
 }
 
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-hero-enter {
+  opacity: 0;
+  animation: hero-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .animate-splash-float {
   animation: splash-float 3.8s ease-in-out infinite;
 }
@@ -175,9 +199,12 @@
     scroll-behavior: auto !important;
   }
 
-  .scroll-reveal {
+  .scroll-reveal,
+  .animate-hero-enter {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
+    animation: none !important;
   }
 }

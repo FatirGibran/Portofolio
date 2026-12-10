@@ -26,12 +26,12 @@ function Hero() {
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Left: Split Solid + Hollow Name & Editorial Intro */}
         <div className="lg:col-span-7 text-left">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-teal-600 dark:text-teal-400 mb-4">
+          <div style={{ animationDelay: '60ms' }} className="animate-hero-enter inline-flex items-center gap-2 text-xs font-mono text-teal-600 dark:text-teal-400 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
             <span>{lang === 'en' ? 'hello, i am' : 'halo, saya'}</span>
           </div>
 
-          <h1 className="font-space font-extrabold leading-[0.95] tracking-tight mb-5 select-none">
+          <h1 style={{ animationDelay: '140ms' }} className="animate-hero-enter font-space font-extrabold leading-[0.95] tracking-tight mb-5 select-none">
             <span className="block text-5xl sm:text-7xl lg:text-[5.25rem] text-slate-900 dark:text-white">
               FATIR
             </span>
@@ -40,18 +40,18 @@ function Hero() {
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base font-space font-medium text-slate-600 dark:text-slate-300 mb-4">
+          <p style={{ animationDelay: '220ms' }} className="animate-hero-enter text-sm sm:text-base font-space font-medium text-slate-600 dark:text-slate-300 mb-4">
             {lang === 'en' ? 'Informatics Engineering Student • ' : 'Mahasiswa Teknik Informatika • '}
             <span className="text-teal-600 dark:text-teal-400 font-bold">
               Full-Stack &amp; Edge AI
             </span>
           </p>
 
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-6">
+          <p style={{ animationDelay: '290ms' }} className="animate-hero-enter text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-6">
             {t.hero.bio}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400 mb-8">
+          <div style={{ animationDelay: '350ms' }} className="animate-hero-enter flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400 mb-8">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-teal-500" />
               Purwokerto, ID
@@ -62,7 +62,7 @@ function Hero() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div style={{ animationDelay: '420ms' }} className="animate-hero-enter flex flex-wrap items-center gap-3">
             <a
               href="#proyek"
               onClick={() => playSound('tab')}
@@ -82,8 +82,8 @@ function Hero() {
           </div>
         </div>
 
-        {/* Right: Hanging 3D Interactive Lanyard ID Card (Inspired by TikTok Video) */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-start relative pt-2 lg:-mt-16">
+        {/* Right: Hanging 3D Interactive Lanyard ID Card */}
+        <div style={{ animationDelay: '220ms' }} className="animate-hero-enter lg:col-span-5 flex flex-col items-center justify-start relative pt-2 lg:-mt-16">
           <div className="animate-lanyard-sway flex flex-col items-center">
             {/* Lanyard Strap */}
             <div className="w-9 h-24 sm:h-28 bg-gradient-to-b from-slate-900 via-[#0E1B18] to-slate-800 border-x border-slate-700/60 flex flex-col items-center justify-center overflow-hidden shadow-md">
@@ -115,7 +115,14 @@ function Hero() {
             >
               {/* Front Face */}
               <div
-                style={{ backfaceVisibility: 'hidden' }}
+                style={{
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'translateZ(1px)',
+                  opacity: isFlipped ? 0 : 1,
+                  pointerEvents: isFlipped ? 'none' : 'auto',
+                  transition: 'opacity 0.2s ease',
+                }}
                 className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#0F241E] via-[#091512] to-[#050C0A] border border-[#1E3F35] p-5 flex flex-col justify-between archive-shadow overflow-hidden"
               >
                 {/* Slot Hole */}
@@ -129,17 +136,15 @@ function Hero() {
 
                 {/* Portrait */}
                 <div className="relative my-3 mx-auto w-36 h-40 sm:w-40 sm:h-44 rounded-2xl overflow-hidden border border-teal-500/30 bg-[#050C0A]">
-                  <picture>
-                    <source srcSet="Image/fotomuka.webp" type="image/webp" />
-                    <img
-                      src="Image/fotomuka.jpg"
-                      alt="Fatir Gibran"
-                      className="w-full h-full object-cover object-top"
-                      onError={(e) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&q=80';
-                      }}
-                    />
-                  </picture>
+                  <img
+                    src="Image/fotomuka.webp"
+                    alt="Fatir Gibran"
+                    className="w-full h-full object-cover object-top"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'Image/fotomuka.jpg';
+                    }}
+                  />
                 </div>
 
                 {/* Name & Role */}
@@ -166,9 +171,13 @@ function Hero() {
               <div
                 style={{
                   backfaceVisibility: 'hidden',
-                  transform: 'rotateY(180deg)',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'rotateY(180deg) translateZ(1px)',
+                  opacity: isFlipped ? 1 : 0,
+                  pointerEvents: isFlipped ? 'auto' : 'none',
+                  transition: 'opacity 0.2s ease',
                 }}
-                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#0B1714] via-[#07110E] to-[#050C0A] border border-teal-500/40 p-6 flex flex-col justify-between archive-shadow"
+                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#0B1714] via-[#07110E] to-[#050C0A] border border-teal-500/40 p-6 flex flex-col justify-between archive-shadow overflow-hidden"
               >
                 <div className="w-10 h-2 rounded-full bg-[#050C0A] border border-[#1E3F35] mx-auto" />
 

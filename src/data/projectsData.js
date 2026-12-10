@@ -26,7 +26,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Adaptive sensitivity presets and zero-latency Web Audio chime alerts'
     ],
     tech: ['Next.js 14', 'MediaPipe Pose', 'WebAssembly', 'IndexedDB', 'Web Audio API'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran/PostureLens'
   },
   {
     id: 'vaultsentinel',
@@ -50,7 +50,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Embedded session log terminal backed by 95.8% PyTest coverage'
     ],
     tech: ['Python 3.10+', 'FastAPI', 'Claymorphism UI', 'AES-128 Fernet', 'PBKDF2', 'Docker'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran/kilas-app'
   },
   {
     id: 'vibedoc',
@@ -74,7 +74,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Cmd+Enter generation shortcut and one-click Markdown export'
     ],
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Gemini 2.5 Flash', 'Mermaid.js'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran/Vibedoc'
   },
   {
     id: 'salin-gaya-web',
@@ -98,7 +98,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Midtrans payment gateway and WhatsApp OTP authentication'
     ],
     tech: ['React 18', 'Firebase RTDB', 'Gemini Flash', 'WhatsApp Gateway', 'Midtrans API'],
-    repoLink: 'https://github.com/Fatirrr08/salin-gaya-web',
+    repoLink: 'https://github.com/FatirGibran/salin-gaya-web',
     liveLink: 'https://salin-gaya.web.app/'
   },
   {
@@ -122,7 +122,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Built-in PDF reader for distraction-free study sessions'
     ],
     tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Supabase Realtime', 'PDF.js'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran/FocuSync'
   },
   {
     id: 'perintis',
@@ -168,7 +168,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Private cloud sync powered by Firebase Auth and Firestore'
     ],
     tech: ['Vite', 'React 18', 'TypeScript', 'Gemini API', 'Firebase Auth', 'Firestore'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran'
   },
   {
     id: 'space_unbound',
@@ -191,7 +191,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Dedicated Character, Gameplay, Timeline, and trailer showcase views'
     ],
     tech: ['Next.js 14', 'Tailwind CSS', 'Framer Motion', 'HTML5 Canvas', 'Lenis Scroll'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran'
   },
   {
     id: 'hmif_eval',
@@ -214,7 +214,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Integrated with automated document numbering (WEB_SECRETARY)'
     ],
     tech: ['Next.js', 'Supabase Auth & Database', 'Tailwind CSS', 'Document Automation'],
-    repoLink: 'https://github.com/Fatirrr08/Web_HMIF'
+    repoLink: 'https://github.com/FatirGibran/Web_HMIF'
   },
   {
     id: 'exec_board',
@@ -260,7 +260,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Clean onboarding modal for camera and Web Audio permission flow'
     ],
     tech: ['HTML5 Canvas', 'MediaPipe Hands', 'JavaScript ES6', 'Audio Deck'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran'
   },
   {
     id: 'prodi_if',
@@ -283,7 +283,7 @@ export const ALL_PROJECTS = Object.freeze([
       'Structured semester syllabus (RPS) data viewer'
     ],
     tech: ['HTML5', 'CSS3 Custom', 'JavaScript', 'RPS Data Parser'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran'
   },
   {
     id: 'el_gestur_v2',
@@ -308,7 +308,7 @@ export const ALL_PROJECTS = Object.freeze([
     desc: 'Bot Telegram asisten nutrisi dan kebugaran 24/7 dengan basis data kuliner Indonesia, pemindai foto makanan berbasis Vision AI, OCR label nutrisi, dan estimasi kalori latihan MET.',
     descEn: '24/7 Telegram nutrition and fitness assistant featuring an Indonesian food database, Vision AI meal photo scanner, nutrition label OCR, and MET-based calorie estimation.',
     tech: ['Python 3.11+', 'aiogram 3.x', 'Firebase Firestore', 'Vision AI', 'Telegram API'],
-    repoLink: 'https://github.com/Fatirrr08'
+    repoLink: 'https://github.com/FatirGibran/Monitoring-Kesehatan'
   },
   {
     id: 'librarypro',
@@ -321,7 +321,7 @@ export const ALL_PROJECTS = Object.freeze([
     desc: 'Sistem informasi perpustakaan berbasis arsitektur MVC Java Web dengan MySQL relasional, pencarian katalog fuzzy Levenshtein, dan konfigurasi container Docker.',
     descEn: 'MVC Java Web library management system featuring relational MySQL schemas, Levenshtein fuzzy catalog search, and Docker container configuration.',
     tech: ['Java 17', 'Jakarta Servlet', 'JSP 3.1', 'MySQL', 'Docker'],
-    repoLink: 'https://github.com/Fatirrr08/Library-Pro'
+    repoLink: 'https://github.com/FatirGibran/Library-Pro'
   },
   {
     id: 'smart_finance',
@@ -333,7 +333,7 @@ export const ALL_PROJECTS = Object.freeze([
     desc: 'Aplikasi pencatatan keuangan dan target tabungan mahasiswa berbasis JSP & Servlets dengan grafik analitik dan autentikasi multi-akun.',
     descEn: 'Student expense and savings-goal tracking web app built with Java JSP & Servlets, analytics charts, and multi-account authentication.',
     tech: ['Java Web', 'Servlets', 'JSP', 'MySQL', 'JavaScript'],
-    repoLink: 'https://github.com/Fatirrr08/smart-student-finance'
+    repoLink: 'https://github.com/FatirGibran/smart-student-finance'
   },
   {
     id: 'perpus_swing',
@@ -345,7 +345,7 @@ export const ALL_PROJECTS = Object.freeze([
     desc: 'Aplikasi desktop sirkulasi buku perpustakaan berbasis GUI Java Swing yang terhubung langsung ke basis data MySQL lokal.',
     descEn: 'Desktop library circulation application built with Java Swing GUI connected to a local MySQL relational database.',
     tech: ['Java 17', 'Java Swing GUI', 'MySQL Database', 'OOP Architecture'],
-    repoLink: 'https://github.com/Fatirrr08/Perpus'
+    repoLink: 'https://github.com/FatirGibran/Perpus'
   },
   {
     id: 'jarkom_tubes',
@@ -357,7 +357,7 @@ export const ALL_PROJECTS = Object.freeze([
     desc: 'Implementasi socket programming TCP/IP client-server multithreaded dengan Python untuk pertukaran pesan jaringan secara simultan.',
     descEn: 'Multithreaded TCP/IP client-server socket programming implementation in Python for concurrent network message exchange.',
     tech: ['Python Sockets', 'TCP/IP Protocol', 'Client-Server Architecture'],
-    repoLink: 'https://github.com/Fatirrr08/JARKOM-TUBES'
+    repoLink: 'https://github.com/FatirGibran/JARKOM-TUBES'
   },
   {
     id: 'aka',
@@ -369,7 +369,79 @@ export const ALL_PROJECTS = Object.freeze([
     desc: 'Benchmark komparatif kompleksitas waktu dan ruang (Big O) antara implementasi algoritma rekursif dan iteratif pada Python.',
     descEn: 'Comparative time and space complexity benchmark (Big O) evaluating recursive versus iterative algorithms in Python.',
     tech: ['Python', 'Time & Space Complexity', 'Algorithmic Benchmarking'],
-    repoLink: 'https://github.com/Fatirrr08/AKA'
+    repoLink: 'https://github.com/FatirGibran/AKA'
+  },
+  {
+    id: 'generatics',
+    title: 'Generatics 2026 (Debate Platform)',
+    role: 'Full-Stack Developer',
+    badge: 'Firebase & JWT',
+    status: 'Repository',
+    category: 'org',
+    desc: 'Platform pengundian mosi dan posisi debat Babak I untuk rangkaian GENERATICS 2026 (Teknik Informatika, HMIF, HCCB Telkom University) dengan autentikasi Token Akses dan sesi httpOnly JWT.',
+    descEn: 'Debate motion & position draw platform for GENERATICS 2026 (Informatics Engineering, HMIF, HCCB Telkom University) featuring closed token authentication and httpOnly JWT sessions.',
+    tech: ['TypeScript', 'Firebase', 'JWT (jose)', 'Access Token Auth'],
+    repoLink: 'https://github.com/FatirGibran/Generatics'
+  },
+  {
+    id: 'literax',
+    title: 'LiteraX (AI Research Assistant)',
+    role: 'AI & Backend Engineer',
+    badge: 'pgvector & FastAPI',
+    status: 'Repository',
+    category: 'ai',
+    desc: 'Asisten riset akademik otomatis untuk penemuan, normalisasi, analisis, dan sitasi literatur ilmiah dari SINTA, Scopus, OpenAlex, Semantic Scholar, dan Crossref.',
+    descEn: 'AI-powered academic research assistant automating discovery, normalization, analysis, and citation of scientific papers from SINTA, Scopus, OpenAlex, Semantic Scholar, and Crossref.',
+    tech: ['Python 3.12+', 'FastAPI', 'aiogram 3.x', 'PostgreSQL + pgvector'],
+    repoLink: 'https://github.com/FatirGibran/LiteraX'
+  },
+  {
+    id: 'automation_tele_prodi',
+    title: 'Automation Tele Prodi',
+    role: 'Automation Engineer',
+    badge: 'Editorial Bot',
+    status: 'Repository',
+    category: 'org',
+    desc: 'Sistem otomasi produksi artikel berita dan riset mingguan Program Studi S1 Teknik Informatika Telkom University Purwokerto dengan output HTML Elementor dan metadata Yoast SEO.',
+    descEn: 'Weekly editorial and research article automation system for Informatics Engineering at Telkom University Purwokerto producing Elementor-ready HTML and Yoast SEO metadata.',
+    tech: ['Python', 'Telegram Bot API', 'HTML/SEO Automation'],
+    repoLink: 'https://github.com/FatirGibran/Autimation-Tele-Prodi'
+  },
+  {
+    id: 'webassetify',
+    title: 'WebAssetify',
+    role: 'Backend & Media Pipeline',
+    badge: 'WebP / WebM Bot',
+    status: 'Repository',
+    category: 'fullstack',
+    desc: 'Bot Telegram asinkron untuk harvesting media dari dokumen dan tautan web, optimasi otomatis ke WebP/WebM, pengemasan zip dengan manifest, dan unggah langsung ke Google Drive.',
+    descEn: 'Asynchronous Telegram media harvester that ingests documents and links, optimizes images to WebP and videos to WebM, bundles manifests, and uploads to Google Drive.',
+    tech: ['Python 3.11', 'python-telegram-bot', 'WebP / WebM', 'Google Drive API'],
+    repoLink: 'https://github.com/FatirGibran/WebAssetify'
+  },
+  {
+    id: 'sabarschool',
+    title: 'UI Screenshot Extractor (sabarschool)',
+    role: 'Tooling & Vision Dev',
+    badge: 'Design Reverse-Eng',
+    status: 'Repository',
+    category: 'ai',
+    desc: 'Pipeline ekstraksi struktur UI dari screenshot dengan pemotongan komponen otomatis dan crop_manifest.json untuk analisis desain antarmuka.',
+    descEn: 'UI screenshot reverse-engineering pipeline with automatic section/component cropping and structured crop_manifest.json output.',
+    tech: ['Python', 'Image Processing', 'Crop Manifest'],
+    repoLink: 'https://github.com/FatirGibran/sabarschool'
+  },
+  {
+    id: 'anti_slop',
+    title: 'anti-slop (AI Coding Rules)',
+    role: 'Author',
+    badge: 'Dev Tooling',
+    status: 'Repository',
+    category: 'fullstack',
+    desc: 'Kumpulan aturan dan filter rekayasa perangkat lunak untuk menjaga kode yang dihasilkan AI coding agent tetap ringkas, idiomatis, dan bebas boilerplate berlebihan.',
+    descEn: 'Engineering ruleset and quality filter for AI coding agents to keep generated code concise, idiomatic, and free of boilerplate slop.',
+    tech: ['JavaScript', 'Agent Rules', 'Code Quality'],
+    repoLink: 'https://github.com/FatirGibran/anti-slop'
   },
   {
     id: 'portfolio_web',
@@ -378,10 +450,10 @@ export const ALL_PROJECTS = Object.freeze([
     badge: 'Current Site',
     status: 'Live',
     category: 'fullstack',
-    desc: 'Situs portofolio personal berbasis React, Vite, dan Tailwind CSS yang mendokumentasikan 20 proyek, arsitektur sistem, dan hasil tangkapan antarmuka UI/UX.',
-    descEn: 'Personal portfolio built with React, Vite, and Tailwind CSS documenting 20 software projects, system architectures, and UI/UX captures.',
+    desc: 'Situs portofolio personal berbasis React, Vite, dan Tailwind CSS yang mendokumentasikan proyek, arsitektur sistem, dan hasil tangkapan antarmuka UI/UX.',
+    descEn: 'Personal portfolio built with React, Vite, and Tailwind CSS documenting software projects, system architectures, and UI/UX captures.',
     tech: ['React 19', 'Vite', 'Tailwind CSS', 'Firebase Hosting'],
-    repoLink: 'https://github.com/Fatirrr08/Portofolio',
+    repoLink: 'https://github.com/FatirGibran/Portofolio',
     liveLink: 'https://fatirgibran.my.id/'
   }
 ]);

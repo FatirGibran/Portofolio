@@ -47,7 +47,7 @@ function Footer() {
   }, [comments]);
 
   const socialLinks = [
-    { label: 'GitHub', sub: '@Fatirrr08', href: 'https://github.com/Fatirrr08' },
+    { label: 'GitHub', sub: '@FatirGibran', href: 'https://github.com/FatirGibran' },
     { label: 'LinkedIn', sub: 'in/FatirGibran', href: 'https://www.linkedin.com/in/FatirGibran' },
     { label: 'Email', sub: 'fatirgibrann@gmail.com', href: 'mailto:fatirgibrann@gmail.com' },
     { label: 'Instagram', sub: '@spicytir', href: 'https://instagram.com/spicytir' },
@@ -80,7 +80,7 @@ function Footer() {
       className="pt-20 pb-12 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-[#18332B]"
     >
       {/* Direct Contact Channels */}
-      <div className="mb-20">
+      <div className="mb-20 scroll-reveal">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400 mb-2">
@@ -130,7 +130,7 @@ function Footer() {
       </div>
 
       {/* Interactive Guestbook: Buka percakapan. */}
-      <div className="pt-14 border-t border-slate-200/70 dark:border-[#18332B] mb-16">
+      <div className="pt-14 border-t border-slate-200/70 dark:border-[#18332B] mb-16 scroll-reveal">
         <div className="mb-8">
           <h3 className="text-2xl sm:text-3xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight">
             {lang === 'en' ? (

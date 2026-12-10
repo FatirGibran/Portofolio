@@ -39,7 +39,7 @@ function About() {
     >
       {/* Top 2-Column Intro: Narrative + Circular Emerald Spotlight Portrait */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center mb-24">
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-6 scroll-reveal">
           <div className="space-y-3">
             <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">
               01 / PORTOFOLIO
@@ -93,7 +93,7 @@ function About() {
         </div>
 
         {/* Right: Glowing Emerald-Teal Radar Spotlight Portrait */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+        <div className="lg:col-span-5 flex justify-center lg:justify-end scroll-reveal">
           <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
             {/* Ambient Emerald Glow */}
             <div
@@ -164,9 +164,9 @@ function About() {
           </p>
         </div>
 
-        <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+        <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start scroll-reveal-stagger">
           {CAREER_TIMELINE_DATA.map((item, idx) => (
-            <div key={idx} className={`relative ${stepOffsets[idx] || ''}`}>
+            <div key={idx} className={`relative scroll-reveal ${stepOffsets[idx] || ''}`}>
               {/* Curved SVG Connector Arrow to Next Card (Desktop only) */}
               {idx < CAREER_TIMELINE_DATA.length - 1 && (
                 <svg
