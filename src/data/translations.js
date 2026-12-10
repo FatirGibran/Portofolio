@@ -11,7 +11,7 @@ export const translations = {
       modeDirect: 'Tampilan Standar',
     },
     hero: {
-      statusBadge: 'S1 Teknik Informatika • Software & Edge AI',
+      statusBadge: 'Founder & PO at Visco • S1 Teknik Informatika',
       greeting: 'Halo, Saya',
       name: 'Fatir Gibran',
       roles: [

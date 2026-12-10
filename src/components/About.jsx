@@ -46,6 +46,46 @@ function About() {
     { label: t.about.statStatus, val: t.about.badgeStatus },
   ];
 
+  const experiences = [
+    {
+      org: 'Visco',
+      role: 'Founder & Product Owner (PO)',
+      period: lang === 'en' ? 'Active' : 'Aktif',
+      desc:
+        lang === 'en'
+          ? 'Leading product vision, system architecture decisions, backlog prioritization, and end-to-end engineering delivery from concept to launch.'
+          : 'Memimpin visi produk, perancangan arsitektur sistem, prioritisasi backlog/roadmap, serta eksekusi pengembangan produk dari konsep hingga rilis.',
+      highlight: true,
+    },
+    {
+      org: 'HMIF Telkom University Purwokerto',
+      role: lang === 'en' ? 'Chairman (Ketua Himpunan)' : 'Ketua Himpunan (Chairman)',
+      period: '2025 – 2026',
+      desc:
+        lang === 'en'
+          ? 'Led the Informatics Engineering student association and drove internal digitization through evaluation portals, document automation, and Generatics 2026.'
+          : 'Memimpin organisasi mahasiswa Teknik Informatika dan mendorong digitalisasi internal melalui portal evaluasi, otomasi surat, serta platform Generatics 2026.',
+    },
+    {
+      org: 'Prodi S1 Teknik Informatika (TUP)',
+      role: lang === 'en' ? 'Lab Assistant & Automation Dev' : 'Asisten Praktikum & Tim Otomasi Prodi',
+      period: '2024 – ' + (lang === 'en' ? 'Present' : 'Sekarang'),
+      desc:
+        lang === 'en'
+          ? 'Mentored programming lab sessions and built editorial/research automation tools (Automation Tele Prodi, Scopus Publication Analyzer).'
+          : 'Membimbing praktikum pemrograman serta membangun sistem otomasi editorial mingguan dan audit rekapitulasi publikasi Scopus program studi.',
+    },
+    {
+      org: 'Independent & Competition Systems',
+      role: 'Full-Stack, Edge AI & Security Engineer',
+      period: '2023 – ' + (lang === 'en' ? 'Present' : 'Sekarang'),
+      desc:
+        lang === 'en'
+          ? 'Engineered local-first computer vision tools (PostureLens, el_gestur_v2), encrypted backup systems (VaultSentinel), and threat modeling audits.'
+          : 'Merancang sistem Computer Vision lokal (PostureLens, el_gestur_v2), sistem backup terenkripsi (VaultSentinel), serta audit keamanan siber dan threat modeling.',
+    },
+  ];
+
   return (
     <section
       id="tentang"
