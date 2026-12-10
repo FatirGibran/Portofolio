@@ -195,28 +195,35 @@ function Keterampilan() {
           {TOOL_TILES.map((tool, idx) => {
             const isSelected = selectedTool.id === tool.id;
             return (
-              <button
+              <div
                 key={tool.id}
-                type="button"
-                onClick={() => {
-                  setSelectedTool(tool);
-                  playSound('tab');
-                }}
-                style={{ animationDelay: `${idx * 0.25}s` }}
-                className={`animate-float-gentle scroll-reveal group w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border ${tool.bg} ${tool.tilt} ${tool.offset} flex items-center justify-center shadow-lg spring-transition-fast hover:rotate-0 hover:-translate-y-2.5 hover:scale-110 active:scale-95 ${
-                  isSelected ? 'ring-2 ring-sky-400 scale-110 rotate-0 z-10 shadow-sky-500/20' : 'opacity-90 hover:opacity-100'
-                }`}
-                aria-label={tool.label}
-                title={tool.label}
+                style={{ animationDelay: `${idx * 0.22}s` }}
+                className="animate-float-gentle scroll-reveal"
               >
-                <TileIcon tool={tool} />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedTool(tool);
+                    playSound('tab');
+                  }}
+                  className={`group w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border ${tool.bg} ${tool.tilt} ${tool.offset} flex items-center justify-center shadow-lg spring-transition-fast hover:rotate-0 hover:-translate-y-2.5 hover:scale-110 active:scale-95 ${
+                    isSelected ? 'ring-2 ring-sky-400 scale-110 rotate-0 z-10 shadow-sky-500/20' : 'opacity-90 hover:opacity-100'
+                  }`}
+                  aria-label={tool.label}
+                  title={tool.label}
+                >
+                  <TileIcon tool={tool} />
+                </button>
+              </div>
             );
           })}
         </div>
 
         {/* Selected Tool Readout Pill */}
-        <div className="mt-10 max-w-xl mx-auto rounded-2xl bg-[#131722] border border-slate-800 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-all duration-300">
+        <div
+          key={selectedTool.id}
+          className="animate-plate-enter mt-10 max-w-xl mx-auto rounded-2xl bg-[#131722] border border-slate-800 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-all duration-300"
+        >
           <div className="flex items-center gap-2.5">
             <span className="font-space font-bold text-white text-sm">{selectedTool.label}</span>
             <span className="font-mono text-sky-400">• {selectedTool.sub}</span>

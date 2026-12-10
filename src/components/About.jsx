@@ -93,7 +93,7 @@ function About() {
       className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]"
     >
       {/* Editorial Statement + 4 Staggered Focus Cards (Inspired by Reel Sec 3 & 4) */}
-      <div className="text-center max-w-3xl mx-auto mb-14">
+      <div className="scroll-reveal text-center max-w-3xl mx-auto mb-14">
         <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cobalt dark:text-sky-400 block mb-2">
           {t.about.badgeIdentity}
         </span>
@@ -132,7 +132,7 @@ function About() {
       </div>
 
       {/* Editorial 2-Column Profile (Hairline List + Narrative) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start pt-10 border-t border-slate-200/70 dark:border-[#1D2330]">
+      <div className="scroll-reveal grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start pt-10 border-t border-slate-200/70 dark:border-[#1D2330]">
         <div className="md:col-span-5">
           <dl className="divide-y divide-slate-200/80 dark:divide-[#1D2330] border-y border-slate-200/80 dark:border-[#1D2330]">
             {profileRows.map((row, idx) => (
@@ -208,11 +208,11 @@ function About() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 scroll-reveal-stagger">
           {CAREER_TIMELINE_DATA.map((item, idx) => (
             <div
               key={idx}
-              className="pt-5 border-t-2 border-slate-200 dark:border-[#1D2330] hover:border-cobalt dark:hover:border-sky-400 transition-colors"
+              className="scroll-reveal pt-5 border-t-2 border-slate-200 dark:border-[#1D2330] hover:border-cobalt dark:hover:border-sky-400 spring-transition-fast hover:-translate-y-1"
             >
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="text-xs font-mono font-bold text-cobalt dark:text-sky-400">

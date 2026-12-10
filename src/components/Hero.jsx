@@ -117,33 +117,37 @@ function Hero() {
         </div>
 
         {/* Highlighted Portrait + Orbiting Official Tool Logos */}
-        <div
-          style={{
-            animationDelay: '160ms',
-            transform: `translate3d(${pointerOffset.x * 0.4}px, ${scrollY * -0.06 + pointerOffset.y * 0.3}px, 0)`,
-          }}
-          className="animate-hero-enter relative z-10 transition-transform duration-300 ease-out"
-        >
-          {/* Floating Official CDN Tool Pills */}
-          {ORBIT_TOOLS.map((tool) => (
-            <div
-              key={tool.name}
-              style={{ animationDelay: tool.delay }}
-              title={tool.name}
-              className={`hidden sm:flex absolute ${tool.pos} z-20 items-center gap-2 px-3 py-2 rounded-2xl bg-white/95 dark:bg-[#11141B]/95 border border-slate-200/90 dark:border-[#1D2330] archive-shadow backdrop-blur-md animate-splash-float pointer-events-none select-none`}
-            >
-              <img
-                src={tool.logo}
-                alt={tool.name}
-                className={`w-5 h-5 object-contain ${tool.invertDark ? 'dark:invert' : ''}`}
-              />
-              <span className="text-[11px] font-space font-bold text-slate-800 dark:text-slate-100">
-                {tool.name}
-              </span>
-            </div>
-          ))}
+        <div style={{ animationDelay: '160ms' }} className="animate-hero-enter relative z-10">
+          <div
+            style={{
+              transform: `perspective(1000px) rotateX(${-pointerOffset.y * 0.45}deg) rotateY(${pointerOffset.x * 0.5}deg) translate3d(${pointerOffset.x * 0.4}px, ${scrollY * -0.06 + pointerOffset.y * 0.3}px, 0)`,
+            }}
+            className="relative transition-transform duration-300 ease-out"
+          >
+            {/* Floating Official CDN Tool Pills */}
+            {ORBIT_TOOLS.map((tool) => (
+              <div
+                key={tool.name}
+                className={`hidden sm:flex absolute ${tool.pos} z-20 pointer-events-none select-none`}
+              >
+                <div
+                  style={{ animationDelay: tool.delay }}
+                  title={tool.name}
+                  className="animate-float-gentle flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/95 dark:bg-[#11141B]/95 border border-slate-200/90 dark:border-[#1D2330] archive-shadow backdrop-blur-md"
+                >
+                  <img
+                    src={tool.logo}
+                    alt={tool.name}
+                    className={`w-5 h-5 object-contain ${tool.invertDark ? 'dark:invert' : ''}`}
+                  />
+                  <span className="text-[11px] font-space font-bold text-slate-800 dark:text-slate-100">
+                    {tool.name}
+                  </span>
+                </div>
+              </div>
+            ))}
 
-          <div className="w-64 sm:w-80 md:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden bg-slate-100 dark:bg-[#11141B] border border-slate-200/80 dark:border-[#1D2330] archive-shadow relative group">
+            <div className="animate-float-gentle w-64 sm:w-80 md:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden bg-slate-100 dark:bg-[#11141B] border border-slate-200/80 dark:border-[#1D2330] archive-shadow relative group">
             <picture>
               <source srcSet="Image/fotomuka.webp" type="image/webp" />
               <img
@@ -169,6 +173,7 @@ function Hero() {
                 2023 – 2026
               </span>
             </div>
+          </div>
           </div>
         </div>
       </div>
