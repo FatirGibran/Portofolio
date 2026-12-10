@@ -6,14 +6,14 @@ import { playSynthesizedChime } from '../utils/audio';
 export const PortfolioContext = createContext();
 
 export function PortfolioProvider({ children }) {
-  // 1. Theme State (light / dark) — default to dark Emerald-Obsidian canvas
+  // 1. Theme State (light / dark)
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('fatir_portfolio_theme_v2');
+      const savedTheme = localStorage.getItem('fatir_portfolio_theme_v3');
       if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
-      return 'dark';
+      return 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   // 2. Language State (id / en)
@@ -94,7 +94,7 @@ export function PortfolioProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('fatir_portfolio_theme_v2', theme);
+    localStorage.setItem('fatir_portfolio_theme_v3', theme);
   }, [theme]);
 
   // Sync lang in localStorage

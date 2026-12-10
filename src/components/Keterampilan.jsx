@@ -1,250 +1,270 @@
-import React, { memo, useState } from 'react';
-import { Code2 } from 'lucide-react';
+import React, { useState, memo } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { SKILL_ITEMS } from '../data/skillsData';
 
 const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
-const LEFT_TOOLS = [
+const TOOL_TILES = [
   {
-    name: 'Next.js',
-    role: 'App Router & SSR',
-    icon: `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
-    invertDark: true,
+    id: 'nextjs',
+    label: 'Next.js 15',
+    short: 'N',
+    logo: `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
+    invertLogo: true,
+    sub: 'App Router & SSR',
+    bg: 'bg-[#0F1219] border-slate-700',
+    tilt: '-rotate-6',
+    offset: 'mt-2',
+    usedIn: 'PostureLens, VibeDoc, FocuSync, HMIF Eval',
   },
   {
-    name: 'React',
-    role: 'UI Architecture',
-    icon: `${DEVICON_BASE}/react/react-original.svg`,
+    id: 'react',
+    label: 'React 19',
+    short: 'Re',
+    logo: `${DEVICON_BASE}/react/react-original.svg`,
+    sub: 'UI Systems',
+    bg: 'bg-[#0F1A24] border-sky-500/40',
+    tilt: 'rotate-3',
+    offset: '-mt-2',
+    usedIn: 'Portfolio, Perintis, Salin Gaya, Gumam',
   },
   {
-    name: 'TypeScript',
-    role: 'Type-Safe Systems',
-    icon: `${DEVICON_BASE}/typescript/typescript-original.svg`,
+    id: 'ts',
+    label: 'TypeScript',
+    short: 'TS',
+    logo: `${DEVICON_BASE}/typescript/typescript-original.svg`,
+    sub: 'Strict Typing',
+    bg: 'bg-[#0D1E38] border-blue-400/50',
+    tilt: '-rotate-3',
+    offset: 'mt-4',
+    usedIn: 'Generatics, VibeDoc, FocuSync, PostureLens',
   },
   {
-    name: 'Tailwind CSS',
-    role: 'Design Tokens',
-    icon: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
+    id: 'python',
+    label: 'Python & FastAPI',
+    short: 'Py',
+    logo: `${DEVICON_BASE}/python/python-original.svg`,
+    sub: 'AI & Backend',
+    bg: 'bg-[#111E1A] border-emerald-500/40',
+    tilt: 'rotate-6',
+    offset: 'mt-0',
+    usedIn: 'LiteraX, VaultSentinel, WebAssetify, Automation Tele Prodi',
   },
   {
-    name: 'Python',
-    role: 'AI & Automation',
-    icon: `${DEVICON_BASE}/python/python-original.svg`,
+    id: 'go',
+    label: 'Go (Golang)',
+    short: 'Go',
+    logo: `${DEVICON_BASE}/go/go-original.svg`,
+    sub: 'Concurrency',
+    bg: 'bg-[#0C1C24] border-cyan-500/40',
+    tilt: '-rotate-2',
+    offset: 'mt-3',
+    usedIn: 'High-throughput microservices & CLI tooling',
   },
   {
-    name: 'FastAPI',
-    role: 'Async APIs',
-    icon: `${DEVICON_BASE}/fastapi/fastapi-original.svg`,
+    id: 'fastapi',
+    label: 'FastAPI',
+    short: 'FA',
+    logo: `${DEVICON_BASE}/fastapi/fastapi-original.svg`,
+    sub: 'Async APIs',
+    bg: 'bg-[#0C211D] border-teal-500/40',
+    tilt: 'rotate-3',
+    offset: '-mt-1',
+    usedIn: 'LiteraX, VaultSentinel API, Vision Pipelines',
+  },
+  {
+    id: 'docker',
+    label: 'Docker',
+    short: 'Dk',
+    logo: `${DEVICON_BASE}/docker/docker-original.svg`,
+    sub: 'Containers',
+    bg: 'bg-[#0E1826] border-blue-500/40',
+    tilt: '-rotate-3',
+    offset: 'mt-2',
+    usedIn: 'VaultSentinel, LibraryPro deployment',
+  },
+  {
+    id: 'postgres',
+    label: 'PostgreSQL & pgvector',
+    short: 'PG',
+    logo: `${DEVICON_BASE}/postgresql/postgresql-original.svg`,
+    sub: 'Vector & SQL',
+    bg: 'bg-[#101C28] border-sky-500/40',
+    tilt: 'rotate-2',
+    offset: 'mt-1',
+    usedIn: 'LiteraX pgvector, FocuSync, HMIF Executive Portal',
+  },
+  {
+    id: 'firebase',
+    label: 'Firebase',
+    short: 'Fb',
+    logo: `${DEVICON_BASE}/firebase/firebase-original.svg`,
+    sub: 'Auth & Hosting',
+    bg: 'bg-[#21170E] border-amber-500/40',
+    tilt: '-rotate-6',
+    offset: '-mt-2',
+    usedIn: 'Generatics 2026, Salin Gaya RTDB, FitTrack, Portfolio',
+  },
+  {
+    id: 'tailwind',
+    label: 'Tailwind CSS',
+    short: 'Tw',
+    logo: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
+    sub: 'Design Tokens',
+    bg: 'bg-[#0B1922] border-cyan-400/40',
+    tilt: 'rotate-6',
+    offset: 'mt-3',
+    usedIn: 'All web applications & design systems',
+  },
+  {
+    id: 'supabase',
+    label: 'Supabase',
+    short: 'Sb',
+    logo: `${DEVICON_BASE}/supabase/supabase-original.svg`,
+    sub: 'Realtime DB',
+    bg: 'bg-[#0E1F17] border-emerald-500/40',
+    tilt: '-rotate-2',
+    offset: 'mt-1',
+    usedIn: 'FocuSync Realtime & presence sync',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    short: 'GH',
+    logo: `${DEVICON_BASE}/github/github-original.svg`,
+    invertLogo: true,
+    sub: 'CI/CD & Open Source',
+    bg: 'bg-[#12161F] border-slate-600/50',
+    tilt: 'rotate-3',
+    offset: '-mt-1',
+    usedIn: '26+ repositories on github.com/FatirGibran',
   },
 ];
 
-const RIGHT_TOOLS = [
-  {
-    name: 'Go',
-    role: 'Backend Services',
-    icon: `${DEVICON_BASE}/go/go-original.svg`,
-  },
-  {
-    name: 'Docker',
-    role: 'Containers',
-    icon: `${DEVICON_BASE}/docker/docker-original.svg`,
-  },
-  {
-    name: 'Supabase',
-    role: 'Auth & Realtime',
-    icon: `${DEVICON_BASE}/supabase/supabase-original.svg`,
-  },
-  {
-    name: 'Firebase',
-    role: 'Hosting & Edge',
-    icon: `${DEVICON_BASE}/firebase/firebase-original.svg`,
-  },
-  {
-    name: 'PostgreSQL',
-    role: 'Relational Data',
-    icon: `${DEVICON_BASE}/postgresql/postgresql-original.svg`,
-  },
-  {
-    name: 'GitHub',
-    role: 'CI/CD & Git',
-    icon: `${DEVICON_BASE}/github/github-original.svg`,
-    invertDark: true,
-  },
-];
-
-function ToolLogo({ tool }) {
+function TileIcon({ tool }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
     return (
-      <span className="w-7 h-7 rounded-md bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-[11px] font-mono font-bold text-teal-300">
-        {tool.name.slice(0, 2).toUpperCase()}
+      <span className="font-space font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+        {tool.short}
       </span>
     );
   }
 
   return (
     <img
-      src={tool.icon}
-      alt={tool.name}
+      src={tool.logo}
+      alt={tool.label}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={`w-7 h-7 object-contain flex-shrink-0 ${tool.invertDark ? 'dark:invert dark:brightness-200' : ''}`}
+      className={`w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-110 ${
+        tool.invertLogo ? 'invert brightness-200' : ''
+      }`}
     />
   );
 }
 
-function ToolCard({ tool, align = 'left' }) {
-  return (
-    <div
-      className={`scroll-reveal group flex items-center gap-3 px-4 py-3 rounded-xl bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B] hover:border-teal-500/60 dark:hover:border-teal-400/60 transition-all duration-200 shadow-sm hover:shadow-[0_0_24px_rgba(20,184,166,0.14)] ${
-        align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''
-      }`}
-    >
-      <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-[#050C0A] border border-slate-200 dark:border-[#18332B] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-        <ToolLogo tool={tool} />
-      </div>
-      <div className="min-w-0">
-        <p className="text-sm font-space font-semibold text-slate-900 dark:text-white truncate">
-          {tool.name}
-        </p>
-        <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
-          {tool.role}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function Keterampilan() {
-  const { t, lang } = usePortfolio();
+  const { t, lang, playSound } = usePortfolio();
+  const [selectedTool, setSelectedTool] = useState(TOOL_TILES[0]);
 
   return (
     <section
       id="keterampilan"
-      className="relative py-20 sm:py-28 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#18332B]"
+      className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]"
     >
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 scroll-reveal">
-        <div>
-          <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400 mb-2">
-            04 / {lang === 'en' ? 'CAPABILITIES' : 'KETERAMPILAN'}
+      {/* Dark Staggered Tool Showcase Block with Official CDN Logos */}
+      <div className="scroll-reveal rounded-3xl bg-[#0B0D12] border border-slate-800 p-8 sm:p-12 md:p-14 mb-16 archive-shadow text-white overflow-hidden relative">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs font-mono font-semibold uppercase tracking-widest text-sky-400 block mb-2">
+            {t.skills.badgeCore}
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Tools I <span className="text-teal-600 dark:text-teal-400">frequently use.</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-space font-extrabold tracking-tight text-white mb-3">
+            {lang === 'en' ? 'Tools & Stack I Use' : 'Perangkat & Tech Stack'}
           </h2>
+          <p className="text-sm text-slate-400">
+            {lang === 'en'
+              ? 'Click any tool tile to inspect where it is used in production.'
+              : 'Klik ikon tools di bawah untuk melihat penggunaannya di proyek nyata.'}
+          </p>
         </div>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md">
+
+        {/* Staggered Tilted Tool Icon Cluster */}
+        <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 max-w-4xl mx-auto py-4 scroll-reveal-stagger">
+          {TOOL_TILES.map((tool) => {
+            const isSelected = selectedTool.id === tool.id;
+            return (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => {
+                  setSelectedTool(tool);
+                  playSound('tab');
+                }}
+                className={`scroll-reveal group w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border ${tool.bg} ${tool.tilt} ${tool.offset} flex items-center justify-center shadow-lg spring-transition-fast hover:rotate-0 hover:-translate-y-2 hover:scale-110 active:scale-95 ${
+                  isSelected ? 'ring-2 ring-sky-400 scale-110 rotate-0 z-10' : 'opacity-90 hover:opacity-100'
+                }`}
+                aria-label={tool.label}
+                title={tool.label}
+              >
+                <TileIcon tool={tool} />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Tool Readout Pill */}
+        <div className="mt-10 max-w-xl mx-auto rounded-2xl bg-[#131722] border border-slate-800 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-all duration-300">
+          <div className="flex items-center gap-2.5">
+            <span className="font-space font-bold text-white text-sm">{selectedTool.label}</span>
+            <span className="font-mono text-sky-400">• {selectedTool.sub}</span>
+          </div>
+          <span className="font-mono text-slate-400 truncate">
+            {selectedTool.usedIn}
+          </span>
+        </div>
+      </div>
+
+      {/* Clean Capability Matrix */}
+      <div className="scroll-reveal mb-8">
+        <h3 className="text-2xl sm:text-3xl font-space font-bold text-slate-900 dark:text-white tracking-tight">
+          {t.skills.title}
+        </h3>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
           {t.skills.subtitle}
         </p>
       </div>
 
-      {/* Central Tech Stack PCB Circuit Hub */}
-      <div className="relative mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
-          {/* Left Branch Tool Cards */}
-          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10 scroll-reveal-stagger">
-            {LEFT_TOOLS.map((tool) => (
-              <ToolCard key={tool.name} tool={tool} align="right" />
-            ))}
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-reveal-stagger">
+        {SKILL_ITEMS.map((group) => (
+          <div
+            key={group.groupKey}
+            className="scroll-reveal bg-white dark:bg-[#11141B] rounded-2xl p-6 border border-slate-200/80 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast hover:-translate-y-0.5"
+          >
+            <h4 className="font-space font-bold text-base text-slate-900 dark:text-white mb-4 pb-2.5 border-b border-slate-100 dark:border-[#1D2330]">
+              {t.skills[group.groupKey]}
+            </h4>
 
-          {/* Center PCB Circuit + Chip Hub */}
-          <div className="lg:col-span-4 relative flex items-center justify-center py-8 lg:py-0 min-h-[220px] lg:min-h-[380px]">
-            {/* Desktop SVG PCB Circuit Traces */}
-            <svg
-              className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none text-teal-500/45 dark:text-teal-400/45"
-              viewBox="0 0 360 380"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              {/* Left 6 traces converging to center chip */}
-              {[32, 95, 158, 222, 285, 348].map((y, i) => (
-                <path
-                  key={`l-${i}`}
-                  d={`M 0 ${y} L 92 ${y} L 136 190 L 180 190`}
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="animate-pcb-dash"
-                />
-              ))}
-              {/* Right 6 traces diverging from center chip */}
-              {[32, 95, 158, 222, 285, 348].map((y, i) => (
-                <path
-                  key={`r-${i}`}
-                  d={`M 180 190 L 224 190 L 268 ${y} L 360 ${y}`}
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="animate-pcb-dash"
-                />
-              ))}
-            </svg>
-
-            {/* Glowing Central Chip Node */}
-            <div className="relative z-10 flex flex-col items-center justify-center">
-              <div
-                className="absolute -inset-6 rounded-3xl bg-teal-500/20 dark:bg-teal-400/15 blur-2xl pointer-events-none"
-                aria-hidden="true"
-              />
-              <div className="relative px-7 py-6 rounded-2xl bg-[#0B1714] border border-teal-400/50 shadow-[0_0_40px_rgba(20,184,166,0.28)] flex flex-col items-center gap-2.5 text-center">
-                <div className="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-center text-teal-300">
-                  <Code2 className="w-6 h-6" aria-hidden="true" />
-                </div>
-                <span className="text-xs font-mono font-bold tracking-[0.22em] text-teal-300 uppercase">
-                  TECH STACK
-                </span>
-                <span className="text-[11px] font-mono text-slate-400">
-                  Production &amp; Edge AI
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Branch Tool Cards */}
-          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 z-10 scroll-reveal-stagger">
-            {RIGHT_TOOLS.map((tool) => (
-              <ToolCard key={tool.name} tool={tool} align="left" />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Structured Capability Matrix */}
-      <div className="pt-12 border-t border-slate-200/70 dark:border-[#18332B]">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-reveal-stagger">
-          {SKILL_ITEMS.map((group) => (
-            <div
-              key={group.groupKey}
-              className="scroll-reveal rounded-2xl p-6 bg-white/80 dark:bg-[#0B1714] border border-slate-200/80 dark:border-[#18332B]"
-            >
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400 mb-4">
-                {t.skills[group.groupKey] || group.groupKey}
-              </h3>
-              <ul className="divide-y divide-slate-200/70 dark:divide-[#18332B]">
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
-                  >
-                    <div>
-                      <p className="text-sm font-space font-semibold text-slate-900 dark:text-white">
-                        {skill.name}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {skill.context}
-                      </p>
+            <div className="divide-y divide-slate-100 dark:divide-[#1D2330]">
+              {group.skills.map((skill) => (
+                <div key={skill.name} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+                  <div>
+                    <div className="font-space font-semibold text-sm text-slate-900 dark:text-white">
+                      {skill.name}
                     </div>
-                    <span className="self-start sm:self-center text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 flex-shrink-0">
-                      {skill.badge}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      {skill.context}
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-mono text-cobalt dark:text-sky-400 flex-shrink-0 pt-0.5">
+                    {skill.badge}
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );

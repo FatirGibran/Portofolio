@@ -43,6 +43,7 @@ function Navbar() {
     toggleSound,
     playSound,
     setIsCommandPaletteOpen,
+    t
   } = usePortfolio();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -50,11 +51,10 @@ function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const navItems = [
-    { id: 'hero', label: 'Home' },
-    { id: 'tentang', label: lang === 'en' ? 'About' : 'Tentang' },
-    { id: 'keterampilan', label: lang === 'en' ? 'Skills' : 'Keahlian' },
-    { id: 'proyek', label: lang === 'en' ? 'Projects' : 'Proyek' },
-    { id: 'kontak', label: lang === 'en' ? 'Contact' : 'Kontak' },
+    { id: 'proyek', label: lang === 'en' ? 'Archive' : 'Arsip Proyek' },
+    { id: 'tentang', label: t.nav.about },
+    { id: 'keterampilan', label: t.nav.skills },
+    { id: 'kontak', label: t.nav.contact },
   ];
 
   useEffect(() => {
@@ -114,7 +114,7 @@ function Navbar() {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <header className="sticky top-0 z-50 w-full bg-canvas-light/85 dark:bg-[#050C0A]/85 backdrop-blur-md border-b border-slate-200/70 dark:border-[#18332B] transition-colors duration-300">
+      <header className="sticky top-0 z-50 w-full bg-canvas-light/85 dark:bg-canvas-dark/85 backdrop-blur-md border-b border-slate-200/70 dark:border-[#1D2330] transition-colors duration-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 md:px-12 h-16 flex items-center justify-between">
           {/* Brand */}
           <a
@@ -143,9 +143,9 @@ function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   activeSection === item.id
-                    ? 'text-teal-700 dark:text-teal-300 bg-teal-500/10 font-semibold'
+                    ? 'text-slate-950 dark:text-white bg-slate-200/60 dark:bg-white/10 font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
