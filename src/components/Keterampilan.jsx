@@ -192,7 +192,7 @@ function Keterampilan() {
 
         {/* Staggered Tilted Tool Icon Cluster */}
         <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 max-w-4xl mx-auto py-4 scroll-reveal-stagger">
-          {TOOL_TILES.map((tool) => {
+          {TOOL_TILES.map((tool, idx) => {
             const isSelected = selectedTool.id === tool.id;
             return (
               <button
@@ -202,8 +202,9 @@ function Keterampilan() {
                   setSelectedTool(tool);
                   playSound('tab');
                 }}
-                className={`scroll-reveal group w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border ${tool.bg} ${tool.tilt} ${tool.offset} flex items-center justify-center shadow-lg spring-transition-fast hover:rotate-0 hover:-translate-y-2 hover:scale-110 active:scale-95 ${
-                  isSelected ? 'ring-2 ring-sky-400 scale-110 rotate-0 z-10' : 'opacity-90 hover:opacity-100'
+                style={{ animationDelay: `${idx * 0.25}s` }}
+                className={`animate-float-gentle scroll-reveal group w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border ${tool.bg} ${tool.tilt} ${tool.offset} flex items-center justify-center shadow-lg spring-transition-fast hover:rotate-0 hover:-translate-y-2.5 hover:scale-110 active:scale-95 ${
+                  isSelected ? 'ring-2 ring-sky-400 scale-110 rotate-0 z-10 shadow-sky-500/20' : 'opacity-90 hover:opacity-100'
                 }`}
                 aria-label={tool.label}
                 title={tool.label}

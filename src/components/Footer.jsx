@@ -18,8 +18,12 @@ function Footer() {
       className="pt-12 pb-10 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto overflow-hidden"
     >
       {/* Full-Width Rounded CTA Banner (Inspired by Reel Sec 8) */}
-      <div className="scroll-reveal rounded-3xl bg-gradient-to-br from-[#0066FF] to-[#0044BB] text-white p-8 sm:p-12 md:p-14 mb-16 archive-shadow flex flex-col md:flex-row md:items-center justify-between gap-8">
-        <div className="max-w-xl">
+      <div className="scroll-reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0066FF] to-[#0044BB] text-white p-8 sm:p-12 md:p-14 mb-16 archive-shadow flex flex-col md:flex-row md:items-center justify-between gap-8 group/cta">
+        <div
+          aria-hidden="true"
+          className="animate-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+        />
+        <div className="relative z-10 max-w-xl">
           <span className="text-xs font-mono uppercase tracking-widest text-white/75 block mb-2">
             {lang === 'en' ? 'Open for Collaboration' : 'Terbuka untuk Kolaborasi'}
           </span>
@@ -31,13 +35,13 @@ function Footer() {
           </p>
         </div>
 
-        <div className="flex-shrink-0">
+        <div className="relative z-10 flex-shrink-0">
           <a
             href="mailto:fatirgibrann@gmail.com"
-            className="inline-flex items-center justify-center gap-2.5 bg-white text-slate-950 hover:bg-slate-100 font-space font-bold text-sm py-3.5 px-7 rounded-xl shadow-md spring-transition-fast hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
+            className="group/btn inline-flex items-center justify-center gap-2.5 bg-white text-slate-950 hover:bg-slate-100 font-space font-bold text-sm py-3.5 px-7 rounded-xl shadow-md spring-transition-fast hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             <span>{t.footer.title}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
           </a>
         </div>
       </div>
@@ -70,7 +74,7 @@ function Footer() {
       </div>
 
       {/* Oversized Bottom Watermark + Copyright */}
-      <div className="pt-8 border-t border-slate-200/70 dark:border-[#1D2330] flex flex-col items-center text-center">
+      <div className="scroll-reveal pt-8 border-t border-slate-200/70 dark:border-[#1D2330] flex flex-col items-center text-center">
         <div
           aria-hidden="true"
           className="pointer-events-none select-none font-space font-extrabold tracking-tighter text-[14vw] sm:text-[110px] lg:text-[148px] leading-none text-slate-900/[0.045] dark:text-white/[0.04] whitespace-nowrap my-2"

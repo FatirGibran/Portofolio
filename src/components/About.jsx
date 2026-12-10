@@ -72,7 +72,8 @@ function About() {
           >
             <div className="flex justify-center pt-3 pb-4">
               <div
-                className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br ${card.orbClass} flex items-center justify-center shadow-lg group-hover:scale-105 spring-transition-fast`}
+                style={{ animationDelay: `${idx * 0.45}s` }}
+                className={`animate-orb-pulse w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br ${card.orbClass} flex items-center justify-center shadow-lg group-hover:scale-110 spring-transition-fast`}
               >
                 {card.icon}
               </div>

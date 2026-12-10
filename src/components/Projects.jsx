@@ -239,13 +239,13 @@ function Projects() {
     <section id="proyek" className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto scroll-mt-16 border-t border-slate-200/70 dark:border-[#1D2330]">
       {/* Visual Archive Folder & Orbiting UI Captures (Inspired by Reel Sec 5) */}
       {!searchQuery && activeCategory === 'all' && spotlightProjects.length >= 4 && (
-        <div className="relative py-12 sm:py-16 mb-16 rounded-3xl bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-[#1D2330] overflow-hidden archive-shadow">
+        <div className="scroll-reveal group/archive relative py-12 sm:py-16 mb-16 rounded-3xl bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-[#1D2330] overflow-hidden archive-shadow">
           {/* Oversized Visual Archive Backdrop */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
           >
-            <span className="font-space font-extrabold tracking-tighter text-[12vw] sm:text-[96px] lg:text-[128px] leading-none text-slate-900/[0.04] dark:text-white/[0.035] whitespace-nowrap">
+            <span className="font-space font-extrabold tracking-tighter text-[12vw] sm:text-[96px] lg:text-[128px] leading-none text-slate-900/[0.04] dark:text-white/[0.035] whitespace-nowrap transition-transform duration-700 ease-out group-hover/archive:scale-105">
               Visual Archive
             </span>
           </div>
@@ -258,12 +258,15 @@ function Projects() {
                   key={proj.id}
                   type="button"
                   onClick={() => handleOpenCaseStudy(proj)}
-                  className={`text-left bg-canvas-light dark:bg-[#090B10] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast ${
-                    i === 0 ? '-rotate-3' : 'rotate-3 mt-4'
-                  } hover:rotate-0 hover:-translate-y-1.5 active:scale-95 group`}
+                  style={{ animationDelay: `${i * 0.6}s` }}
+                  className={`animate-float-gentle text-left bg-canvas-light dark:bg-[#090B10] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast ${
+                    i === 0
+                      ? '-rotate-3 group-hover/archive:-translate-x-2 group-hover/archive:-translate-y-1.5 group-hover/archive:-rotate-6'
+                      : 'rotate-3 mt-4 group-hover/archive:-translate-x-1 group-hover/archive:translate-y-1'
+                  } hover:!rotate-0 hover:!-translate-y-2 hover:scale-105 active:scale-95 group`}
                 >
                   <div className="aspect-[16/10] rounded-xl overflow-hidden">
-                    <img src={proj.image} alt={proj.title} decoding="async" className="w-full h-full object-cover object-top" />
+                    <img src={proj.image} alt={proj.title} decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <span className="block px-1.5 pt-1.5 pb-0.5 text-[11px] font-space font-bold text-slate-900 dark:text-white truncate group-hover:text-cobalt dark:group-hover:text-sky-400">
                     {proj.title}
@@ -272,12 +275,15 @@ function Projects() {
               ))}
             </div>
 
-            {/* Center Blue Archive Folder */}
+            {/* Center Interactive Blue Archive Folder */}
             <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center py-4">
-              <div className="relative w-24 h-20 rounded-2xl bg-gradient-to-b from-[#4DA3FF] to-[#0052CC] shadow-lg flex flex-col items-center justify-center text-white spring-transition-fast hover:scale-105">
+              <div className="relative w-24 h-20 rounded-2xl bg-gradient-to-b from-[#4DA3FF] to-[#0052CC] shadow-lg flex flex-col items-center justify-center text-white spring-transition-fast group-hover/archive:scale-110 group-hover/archive:-translate-y-1">
+                {/* Back Folder Tab */}
                 <div className="absolute -top-2 left-2.5 w-9 h-3 rounded-t-lg bg-[#4DA3FF]" />
-                <span className="font-space font-extrabold text-xl leading-none">{ALL_PROJECTS.length}</span>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-white/85 mt-0.5">Works</span>
+                {/* Inner Peeking Paper Sheet on Hover */}
+                <div className="absolute -top-1 inset-x-2.5 h-3 rounded-t-md bg-white/90 dark:bg-slate-200 opacity-0 group-hover/archive:opacity-100 group-hover/archive:-translate-y-2.5 group-hover/archive:rotate-2 transition-all duration-300 ease-out pointer-events-none" />
+                <span className="relative z-10 font-space font-extrabold text-xl leading-none">{ALL_PROJECTS.length}</span>
+                <span className="relative z-10 text-[10px] font-mono uppercase tracking-wider text-white/85 mt-0.5">Works</span>
               </div>
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-3 text-center">
                 {lang === 'en' ? '12 UI/UX Captures' : '12 Tangkapan UI/UX'}
@@ -291,12 +297,15 @@ function Projects() {
                   key={proj.id}
                   type="button"
                   onClick={() => handleOpenCaseStudy(proj)}
-                  className={`text-left bg-canvas-light dark:bg-[#090B10] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast ${
-                    i === 0 ? 'rotate-2 -mt-2' : '-rotate-2 mt-3'
-                  } hover:rotate-0 hover:-translate-y-1.5 active:scale-95 group`}
+                  style={{ animationDelay: `${(i + 2) * 0.6}s` }}
+                  className={`animate-float-gentle text-left bg-canvas-light dark:bg-[#090B10] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1D2330] archive-shadow hover:archive-shadow-hover spring-transition-fast ${
+                    i === 0
+                      ? 'rotate-2 -mt-2 group-hover/archive:translate-x-1 group-hover/archive:-translate-y-1.5'
+                      : '-rotate-2 mt-3 group-hover/archive:translate-x-2 group-hover/archive:translate-y-1 group-hover/archive:rotate-6'
+                  } hover:!rotate-0 hover:!-translate-y-2 hover:scale-105 active:scale-95 group`}
                 >
                   <div className="aspect-[16/10] rounded-xl overflow-hidden">
-                    <img src={proj.image} alt={proj.title} decoding="async" className="w-full h-full object-cover object-top" />
+                    <img src={proj.image} alt={proj.title} decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <span className="block px-1.5 pt-1.5 pb-0.5 text-[11px] font-space font-bold text-slate-900 dark:text-white truncate group-hover:text-cobalt dark:group-hover:text-sky-400">
                     {proj.title}
