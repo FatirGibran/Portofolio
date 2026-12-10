@@ -39,6 +39,7 @@ function About() {
 
   const profileRows = [
     { label: t.about.statName, val: 'Fatir Gibran' },
+    { label: lang === 'en' ? 'Current Role' : 'Peran Utama', val: 'Founder & PO at Visco' },
     { label: t.about.statRole, val: 'Software & Edge AI Engineer' },
     { label: t.about.statEdu, val: 'S1 Teknik Informatika' },
     { label: t.about.statLoc, val: 'Telkom University Purwokerto' },
@@ -151,6 +152,48 @@ function About() {
           <p dangerouslySetInnerHTML={{ __html: t.about.p1 }} />
           <p dangerouslySetInnerHTML={{ __html: t.about.p2 }} />
           <p dangerouslySetInnerHTML={{ __html: t.about.p3 }} />
+        </div>
+      </div>
+
+      {/* Experience & Leadership Roles */}
+      <div className="mt-16 pt-12 border-t border-slate-200/70 dark:border-[#1D2330]">
+        <div className="mb-8 flex items-baseline justify-between flex-wrap gap-2 scroll-reveal">
+          <h3 className="text-xl sm:text-2xl font-space font-bold text-slate-900 dark:text-white">
+            {lang === 'en' ? 'Founder, Product & Engineering Experience' : 'Pengalaman Founder, Produk & Rekayasa'}
+          </h3>
+          <span className="text-xs font-mono text-cobalt dark:text-sky-400">
+            {lang === 'en' ? 'Roles & Leadership' : 'Peran & Kepemimpinan'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-reveal-stagger">
+          {experiences.map((exp, idx) => (
+            <div
+              key={idx}
+              className={`scroll-reveal rounded-2xl p-6 border transition-all spring-transition-fast hover:-translate-y-1 shadow-sm ${
+                exp.highlight
+                  ? 'bg-gradient-to-br from-blue-50/90 to-white dark:from-blue-950/30 dark:to-[#11141B] border-blue-300/80 dark:border-blue-500/40 hover:border-cobalt'
+                  : 'bg-white dark:bg-[#11141B] border-slate-200/80 dark:border-[#1D2330] hover:border-cobalt/50'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <span className="text-xs font-mono font-semibold text-cobalt dark:text-sky-400 block">
+                    {exp.org}
+                  </span>
+                  <h4 className="font-space font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                    {exp.role}
+                  </h4>
+                </div>
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#161B26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1D2330] flex-shrink-0">
+                  {exp.period}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-2">
+                {exp.desc}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
