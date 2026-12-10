@@ -26,7 +26,7 @@ const TOOL_TILES = [
     bg: 'bg-[#0F1A24] border-sky-500/40',
     tilt: 'rotate-3',
     offset: '-mt-2',
-    usedIn: 'Portfolio, Perintis, Salin Gaya, Gumam',
+    usedIn: 'Telco-Health Connect, Portfolio, Perintis, Salin Gaya',
   },
   {
     id: 'ts',
@@ -37,7 +37,7 @@ const TOOL_TILES = [
     bg: 'bg-[#0D1E38] border-blue-400/50',
     tilt: '-rotate-3',
     offset: 'mt-4',
-    usedIn: 'Generatics, VibeDoc, FocuSync, PostureLens',
+    usedIn: 'Generatics 2026, Telco-Health, VibeDoc, FocuSync',
   },
   {
     id: 'python',
@@ -48,7 +48,7 @@ const TOOL_TILES = [
     bg: 'bg-[#111E1A] border-emerald-500/40',
     tilt: 'rotate-6',
     offset: 'mt-0',
-    usedIn: 'LiteraX, VaultSentinel, WebAssetify, Automation Tele Prodi',
+    usedIn: 'LiteraX, sabarschool, WebAssetify, Automation Tele Prodi',
   },
   {
     id: 'go',
@@ -137,7 +137,7 @@ const TOOL_TILES = [
     bg: 'bg-[#12161F] border-slate-600/50',
     tilt: 'rotate-3',
     offset: '-mt-1',
-    usedIn: '26+ repositories on github.com/FatirGibran',
+    usedIn: '29+ projects & repositories on github.com/FatirGibran',
   },
 ];
 

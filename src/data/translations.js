@@ -19,7 +19,7 @@ export const translations = {
         'On-Device Edge AI',
         'Security & Systems',
       ],
-      bio: 'Mahasiswa S1 Teknik Informatika di Telkom University Purwokerto yang membangun aplikasi web Full-Stack, sistem Edge AI yang berjalan langsung di perangkat, dan arsitektur penyimpanan terenkripsi.',
+      bio: 'Mahasiswa S1 Teknik Informatika di Telkom University Purwokerto yang membangun aplikasi web Full-Stack, sistem Edge AI lokal, otomasi riset & bot Telegram, serta arsitektur keamanan sistem.',
       ctaDemos: 'Lihat Karya & UI/UX',
       ctaProjects: 'Hubungi Saya',
       statProjects: 'Proyek Terdokumentasi',
@@ -50,7 +50,7 @@ export const translations = {
     projects: {
       badgeVerified: 'Dokumentasi Proyek & UI/UX',
       title: 'Karya & Studi Kasus',
-      subtitle: 'Kumpulan proyek yang sudah di-deploy maupun berjalan lokal—lengkap dengan dokumentasi antarmuka UI/UX, fitur utama, dan arsitektur sistem.',
+      subtitle: 'Kumpulan proyek yang sudah di-deploy, repositori GitHub terbaru (@FatirGibran), maupun sistem lokal—lengkap dengan dokumentasi UI/UX, fitur utama, dan arsitektur.',
       searchPlaceholder: "Cari proyek, stack, e.g. 'Next.js', 'AI'...",
       categories: {
         all: 'Semua',

@@ -31,6 +31,18 @@ const ORBIT_TOOLS = [
     delay: '1.1s',
     invertDark: true,
   },
+  {
+    name: 'Docker',
+    logo: `${DEVICON_BASE}/docker/docker-original.svg`,
+    pos: 'top-1/2 -left-8 sm:-left-16 -translate-y-1/2 -rotate-3 hidden md:flex',
+    delay: '0.6s',
+  },
+  {
+    name: 'Firebase',
+    logo: `${DEVICON_BASE}/firebase/firebase-original.svg`,
+    pos: 'top-1/2 -right-8 sm:-right-16 -translate-y-1/2 rotate-3 hidden md:flex',
+    delay: '0.9s',
+  },
 ];
 
 function Hero() {

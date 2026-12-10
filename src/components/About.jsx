@@ -9,28 +9,28 @@ function About() {
   const focusCards = [
     {
       title: t.about.pillarAI,
-      desc: lang === 'en' ? 'On-device MediaPipe & YOLOv8 inference' : 'Inferensi MediaPipe & YOLOv8 lokal',
+      desc: lang === 'en' ? 'MediaPipe WASM, pgvector & UI extraction' : 'MediaPipe WASM, pgvector & ekstraksi UI',
       icon: <Cpu className="w-6 h-6 text-slate-950" />,
       orbClass: 'from-sky-400 to-blue-600',
       tilt: '-rotate-3',
     },
     {
       title: t.about.pillarFull,
-      desc: lang === 'en' ? 'Next.js 15, React 19 & TypeScript' : 'Next.js 15, React 19 & TypeScript',
+      desc: lang === 'en' ? 'Next.js 15, React 19, TypeScript & Firebase' : 'Next.js 15, React 19, TypeScript & Firebase',
       icon: <Terminal className="w-6 h-6 text-slate-950" />,
       orbClass: 'from-emerald-300 to-teal-500',
       tilt: 'rotate-2',
     },
     {
       title: t.about.pillarSec,
-      desc: lang === 'en' ? 'AES-128 Fernet, PBKDF2 & SHA-256' : 'AES-128 Fernet, PBKDF2 & SHA-256',
+      desc: lang === 'en' ? 'Threat Modeling, AES-128 Fernet & JWT' : 'Threat Modeling, AES-128 Fernet & JWT',
       icon: <Shield className="w-6 h-6 text-slate-950" />,
       orbClass: 'from-violet-400 to-indigo-600',
       tilt: '-rotate-2',
     },
     {
       title: t.about.pillarSys,
-      desc: lang === 'en' ? 'Go, FastAPI, Docker & PostgreSQL' : 'Go, FastAPI, Docker & PostgreSQL',
+      desc: lang === 'en' ? 'FastAPI, aiogram Bots, Go & Docker' : 'FastAPI, Bot Telegram, Go & Docker',
       icon: <Layers className="w-6 h-6 text-slate-950" />,
       orbClass: 'from-amber-300 to-orange-500',
       tilt: 'rotate-3',

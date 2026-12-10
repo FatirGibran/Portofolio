@@ -1,41 +1,42 @@
 /**
  * Technical Capability Matrix & Architecture Stack Data
+ * Updated to reflect active 2026 engineering projects.
  */
 export const SKILL_ITEMS = Object.freeze([
   {
     groupKey: 'groupAI',
     skills: [
-      { name: 'MediaPipe WASM & WebGL', badge: 'On-Device', context: 'Inferensi pose & gestur 33-titik real-time tanpa upload server' },
-      { name: 'YOLOv8 & DeepSORT Tracking', badge: 'Computer Vision', context: 'Pelacakan pembicara otomatis dan deteksi objek lokal' },
-      { name: 'Gemini 2.5 Flash & Vercel AI SDK', badge: 'LLM Integration', context: 'Streaming structured JSON dan semantic architecture generation' },
-      { name: 'Canvas 2D/3D & Frame Processing', badge: 'Graphics Engine', context: 'Filter getaran One-Euro, pipeline video 60 FPS di browser' },
+      { name: 'MediaPipe WASM & WebGL', badge: 'On-Device', context: 'Inferensi pose & gestur 33-titik real-time tanpa upload server (PostureLens, el_gestur_v2)' },
+      { name: 'PostgreSQL pgvector & Research AI', badge: 'Semantic Search', context: 'Pencarian & normalisasi literatur ilmiah SINTA, Scopus, dan OpenAlex (LiteraX)' },
+      { name: 'YOLOv8 & UI Reverse-Engineering', badge: 'Computer Vision', context: 'Pelacakan objek lokal & ekstraksi komponen antarmuka otomatis (sabarschool)' },
+      { name: 'Gemini 2.5 Flash & Agent Rules', badge: 'LLM Integration', context: 'Structured spec generation dan filter kualitas kode AI agent (VibeDoc, anti-slop)' },
     ]
   },
   {
     groupKey: 'groupWeb',
     skills: [
-      { name: 'Next.js 15 & React 19', badge: 'Production', context: 'App Router, Server Actions, partial pre-rendering & concurrent features' },
-      { name: 'TypeScript & Modern Tailwind', badge: 'Design System', context: 'Strong typing, token arsitektur monokrom, dan komponen responsif' },
-      { name: 'Go / Golang & FastAPI', badge: 'Backend Concurrency', context: 'High-throughput microservices, async route handlers, dan JWT' },
-      { name: 'Supabase & PostgreSQL', badge: 'Database & Sync', context: 'Row-Level Security, PostgreSQL migrations, dan sync websocket realtime' },
+      { name: 'Next.js 15 & React 19', badge: 'Production', context: 'App Router, Neumorphism UI, dan web interaktif performa tinggi (Telco-Health, VibeDoc)' },
+      { name: 'TypeScript & Tailwind CSS', badge: 'Design System', context: 'Strong typing, design tokens konsisten, dan autentikasi token tertutup (Generatics 2026)' },
+      { name: 'Python FastAPI & aiogram 3.x', badge: 'Backend & Bots', context: 'Async APIs, Telegram editorial & media pipeline bots (LiteraX, WebAssetify, Tele Prodi)' },
+      { name: 'Go / Golang & Firebase / Supabase', badge: 'Realtime & Cloud', context: 'Backend microservices, httpOnly JWT sessions, Firestore, dan WebSocket sync' },
     ]
   },
   {
     groupKey: 'groupSec',
     skills: [
-      { name: 'Offline-First Cryptography', badge: 'Security', context: 'AES-128 Fernet & derivasi kunci PBKDF2 (VaultSentinel)' },
-      { name: 'SHA-256 Incremental Hashing', badge: 'Data Integrity', context: 'Verifikasi integritas file lokal dan anti-tampering' },
-      { name: 'Docker & Container Deployment', badge: 'DevOps', context: 'Multi-stage container builds dan isolasi lingkungan deployment' },
-      { name: 'Socket Programming & TCP/IP', badge: 'Networking', context: 'Socket duplex client-server dan transmisi paket data aman' },
+      { name: 'Threat Modeling & AppSec', badge: 'Security Audit', context: 'Analisis ancaman STRIDE, DFD, dan mitigasi kerentanan sistem (NusaMart Threat Model)' },
+      { name: 'Offline-First Cryptography', badge: 'Local Security', context: 'AES-128 Fernet & derivasi kunci PBKDF2 serta hashing SHA-256 (VaultSentinel)' },
+      { name: 'Docker & CI/CD Pipelines', badge: 'DevOps', context: 'Multi-stage container builds, GitHub Actions, dan Firebase Hosting deployment' },
+      { name: 'Socket Programming & TCP/IP', badge: 'Networking', context: 'Socket duplex client-server dan transmisi paket jaringan konkuren' },
     ]
   },
   {
     groupKey: 'groupLead',
     skills: [
-      { name: 'Chairman HMIF 2025/2026', badge: 'Leadership', context: 'Memimpin organisasi kemahasiswaan & digitalisasi birokrasi himpunan' },
+      { name: 'Editorial & Academic Automation', badge: 'Prodi & Riset', context: 'Otomasi artikel SEO Prodi IF & audit rekapitulasi publikasi Scopus' },
       { name: 'Test-Driven Development', badge: 'Quality Assurance', context: '95.8% automated test coverage menggunakan Pytest & Vitest' },
-      { name: 'System Specification & PRD', badge: 'Architecture', context: 'Penyusunan arsitektur sistem modular dan standardisasi API spec' },
-      { name: 'Bilingual Technical Communication', badge: 'Communication', context: 'Dokumentasi komprehensif ID/EN dan presentasi teknis tingkat nasional' },
+      { name: 'System Architecture & PRD', badge: 'Engineering', context: 'Penyusunan spesifikasi teknis modular, ERD, dan standar API' },
+      { name: 'Informatics Student (TUP)', badge: 'Telkom University', context: 'S1 Teknik Informatika — aktif membangun sistem produksi dan riset terapan' },
     ]
   }
 ]);

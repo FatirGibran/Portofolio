@@ -444,6 +444,42 @@ export const ALL_PROJECTS = Object.freeze([
     repoLink: 'https://github.com/FatirGibran/anti-slop'
   },
   {
+    id: 'telco_health',
+    title: 'Telco-Health Connect',
+    role: 'Frontend & UI Architect',
+    badge: 'Neumorphism UI',
+    status: 'Local Build',
+    category: 'fullstack',
+    desc: 'Platform single-page yang menghubungkan ekosistem loyalitas pelanggan telekomunikasi dengan layanan kesehatan digital menggunakan desain Pure Neumorphism, efek audio Web Audio API, dan SRE Command Center.',
+    descEn: 'Single-page platform bridging telecom subscriber loyalty with digital health services using Pure Neumorphism dual-shadow physics, Web Audio API haptics, and a synchronized SRE Command Center.',
+    tech: ['React 19', 'TypeScript', 'Vite', 'Web Audio API', 'Neumorphism UI'],
+    repoLink: 'https://github.com/FatirGibran'
+  },
+  {
+    id: 'nusamart_threat_model',
+    title: 'NusaMart Threat Modeling',
+    role: 'Security Analyst',
+    badge: 'STRIDE & AppSec',
+    status: 'Repository',
+    category: 'cybersec',
+    desc: 'Pemodelan ancaman keamanan siber menyeluruh untuk arsitektur e-commerce NusaMart mencakup identifikasi aset, diagram alur data, mitigasi kerentanan, dan laporan audit terstruktur.',
+    descEn: 'Comprehensive cybersecurity threat modeling for the NusaMart e-commerce architecture covering asset inventory, data-flow diagrams, vulnerability mitigation, and structured audit documentation.',
+    tech: ['Threat Modeling', 'STRIDE', 'Python', 'Security Audit'],
+    repoLink: 'https://github.com/FatirGibran/Tugas-2---Threat-Modeling'
+  },
+  {
+    id: 'scopus_analyzer',
+    title: 'Scopus Publication Analyzer',
+    role: 'Data & Automation Dev',
+    badge: 'Academic Analytics',
+    status: 'Repository',
+    category: 'ai',
+    desc: 'Pipeline Python untuk analisis, pencocokan metadata, dan audit rekapitulasi publikasi ilmiah terindeks Scopus program studi ke dalam laporan Excel terstruktur.',
+    descEn: 'Python pipeline for resolving, matching metadata, and auditing Scopus-indexed academic publications into structured Excel recap reports.',
+    tech: ['Python', 'JSON Metadata', 'Excel Automation', 'Data Audit'],
+    repoLink: 'https://github.com/FatirGibran'
+  },
+  {
     id: 'portfolio_web',
     title: 'Personal Portfolio (fatirgibran.my.id)',
     role: 'Lead Developer',

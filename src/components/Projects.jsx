@@ -4,6 +4,24 @@ import { usePortfolio } from '../context/PortfolioContext';
 import { ALL_PROJECTS } from '../data/projectsData';
 import { getCategoryCounts } from '../data/categoryConstants';
 
+const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+
+function getTechLogos(techList = []) {
+  const joined = techList.join(' ').toLowerCase();
+  const logos = [];
+  if (joined.includes('next.js')) logos.push({ name: 'Next.js', src: `${DEVICON_BASE}/nextjs/nextjs-original.svg`, invertDark: true });
+  else if (joined.includes('react')) logos.push({ name: 'React', src: `${DEVICON_BASE}/react/react-original.svg` });
+  if (joined.includes('typescript')) logos.push({ name: 'TypeScript', src: `${DEVICON_BASE}/typescript/typescript-original.svg` });
+  if (joined.includes('python') || joined.includes('fastapi')) logos.push({ name: 'Python', src: `${DEVICON_BASE}/python/python-original.svg` });
+  if (joined.includes('java ') || joined.includes('java17') || joined.includes('java 17') || joined.includes('jsp')) logos.push({ name: 'Java', src: `${DEVICON_BASE}/java/java-original.svg` });
+  if (joined.includes('go') && !joined.includes('google')) logos.push({ name: 'Go', src: `${DEVICON_BASE}/go/go-original.svg` });
+  if (joined.includes('firebase')) logos.push({ name: 'Firebase', src: `${DEVICON_BASE}/firebase/firebase-original.svg` });
+  if (joined.includes('docker')) logos.push({ name: 'Docker', src: `${DEVICON_BASE}/docker/docker-original.svg` });
+  if (joined.includes('postgresql') || joined.includes('pgvector')) logos.push({ name: 'PostgreSQL', src: `${DEVICON_BASE}/postgresql/postgresql-original.svg` });
+  if (joined.includes('tailwind')) logos.push({ name: 'Tailwind CSS', src: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg` });
+  return logos.slice(0, 3);
+}
+
 const GithubIcon = memo((props) => (
   <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -82,9 +100,25 @@ const VisualArchivePlate = memo(({ project, onOpenCaseStudy, btnInspect, btnVisi
             </ul>
           )}
 
-          {/* Clean dot-separated tech line */}
-          <div className="text-xs font-mono text-slate-500 dark:text-slate-400 pt-1">
-            {project.tech.slice(0, 4).join('  •  ')}
+          {/* Clean dot-separated tech line with CDN tech logos */}
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
+              {project.tech.slice(0, 4).join('  •  ')}
+            </div>
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              {getTechLogos(project.tech).map((logo) => (
+                <img
+                  key={logo.name}
+                  src={logo.src}
+                  alt={logo.name}
+                  title={logo.name}
+                  loading="lazy"
+                  className={`w-4 h-4 object-contain opacity-85 group-hover:opacity-100 transition-opacity ${
+                    logo.invertDark ? 'dark:invert dark:brightness-200' : ''
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -156,6 +190,20 @@ const IndexRow = memo(({ project, indexNum, onOpenCaseStudy, lang }) => {
       </p>
 
       <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
+        <div className="hidden sm:flex items-center gap-1.5 flex-shrink-0">
+          {getTechLogos(project.tech).slice(0, 2).map((logo) => (
+            <img
+              key={logo.name}
+              src={logo.src}
+              alt={logo.name}
+              title={logo.name}
+              loading="lazy"
+              className={`w-4 h-4 object-contain opacity-80 group-hover:opacity-100 transition-opacity ${
+                logo.invertDark ? 'dark:invert dark:brightness-200' : ''
+              }`}
+            />
+          ))}
+        </div>
         <span className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
           {project.tech.slice(0, 2).join(' • ')}
         </span>
